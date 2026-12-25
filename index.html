@@ -4,6 +4,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="color-scheme" content="light dark">
+    <meta name="description" content="Discover curated residential and commercial properties across New York and Chicago with Brick House Real Estate — private tours, interactive floor plans, neighborhood guides, and mortgage estimates.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Brick House Real Estate">
+    <meta property="og:title" content="Brick House — Modern Real Estate &amp; Curated Properties">
+    <meta property="og:description" content="Discover curated residential and commercial properties across New York and Chicago with Brick House Real Estate — private tours, interactive floor plans, neighborhood guides, and mortgage estimates.">
+    <meta property="og:image" content="images/img-main.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/png" href="images/Real Estate Logo.png">
+    <link rel="apple-touch-icon" href="images/Real Estate Logo.png">
     <script>
       try {
         const saved = localStorage.getItem("color-scheme");
@@ -11,6 +20,8 @@
           document.querySelector('meta[name="color-scheme"]').content = saved;
         }
       } catch {}
+      document.documentElement.classList.add("is-loading");
+      setTimeout(() => document.documentElement.classList.remove("is-loading"), 2500);
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -28,6 +39,25 @@
 <body>
 
     <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
+
+    <div class="page-loader" id="pageLoader">
+        <div class="page-loader-inner">
+            <span class="page-loader-mark">
+                <img src="images/Real Estate Logo.png" alt="" width="56" height="56">
+            </span>
+            <span class="page-loader-brand">
+                <strong>Brick House</strong>
+                <small>Real Estate</small>
+            </span>
+            <progress
+                class="page-loader-progress"
+                id="pageLoaderProgress"
+                value="18"
+                max="100"
+                aria-label="Loading Brick House"
+            ></progress>
+        </div>
+    </div>
 
     <div class="utility-bar">
         <div class="container utility-bar-inner">
@@ -76,7 +106,7 @@
                         </button>
 
                         <ul id="site-menu" class="site-menu nav-links" popover="auto">
-                            <li><a href="#home" aria-current="page">Home</a></li>
+                            <li><a href="#home" aria-current="true">Home</a></li>
                             <li><a href="#about">About</a></li>
                             <li><a href="#property">Property</a></li>
                             <li><a href="#news">News</a></li>
@@ -98,7 +128,7 @@
                         <a class="icon-btn" href="#property-search-form" aria-label="Jump to property search">
                             <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
                         </a>
-                        <a class="header-cta" href="#contact">Add Listing</a>
+                        <a class="header-cta" href="#contact" data-open-enquiry="listing">Add Listing</a>
                     </div>
                 </div>
             </div>
@@ -107,7 +137,7 @@
 
     <main id="main-content">
 
-    <section class="hero" id="home" aria-labelledby="hero-heading">
+    <section class="hero" id="home" tabindex="-1" aria-labelledby="hero-heading">
         <div class="container">
             <div class="hero-grid">
 
@@ -116,7 +146,7 @@
                     <h1 id="hero-heading" tabindex="-1">Find Your <span class="heading-accent">Dream House</span> With Us</h1>
                     <p class="hero-lead">Discover architectural homes, luxury apartments, and commercial spaces curated to match your lifestyle, neighborhood, and budget.</p>
                     <div class="hero-buttons">
-                        <a href="#contact" class="first-btn">
+                        <a href="#contact" class="first-btn" data-open-enquiry="viewing">
                             <span>Book an Enquiry</span>
                             <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
                         </a>
@@ -204,15 +234,15 @@
         </div>
     </section>
 <!-- ================== ABOUT SECTION ================== -->
-    <section class="about" id="about">
+    <section class="about" id="about" tabindex="-1">
         <div class="container">
             <div class="about-content">
 
                 <div class="about-image">
-                    <img src="images/abouthouse.png" alt="Modern two-story brick and timber residence">
+                    <img src="images/abouthouse.png" alt="Modern two-story brick and timber residence" loading="lazy" decoding="async">
                   
                     <div class="about-video-image">
-                      <img src="images/videoimage.png" alt="Video preview of luxury residence interior">
+                      <img src="images/videoimage.png" alt="Video preview of luxury residence interior" loading="lazy" decoding="async">
                       <button type="button" class="play-btn" data-video-src="housevideo.mp4" aria-label="Play property overview video">
                         <i class="fa fa-play" aria-hidden="true"></i>
                       </button>
@@ -298,9 +328,249 @@
           </button>
         </div>
         <div class="video-content">
-          <video id="customVideo" controls playsinline preload="metadata">
+          <video id="customVideo" controls playsinline preload="none">
             Your browser does not support the video tag.
           </video>
+        </div>
+      </div>
+    </dialog>
+
+    <dialog class="property-modal" id="propertyModal" closedby="any" aria-labelledby="propertyModalTitle">
+      <div class="property-modal-inner">
+        <div class="property-modal-header">
+          <div class="property-modal-heading">
+            <span class="property-modal-tag" id="propertyModalTag">For Sale</span>
+            <h1 id="propertyModalTitle" class="property-modal-title">Property Details</h1>
+          </div>
+          <button type="button" class="close-video" id="closePropertyModal" aria-label="Close property details" autofocus>
+            <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+          </button>
+        </div>
+
+        <div class="property-modal-body">
+          <div class="property-modal-media">
+            <img id="propertyModalImg" src="images/house5.webp" alt="">
+          </div>
+
+          <div class="property-modal-details">
+            <strong class="property-modal-price" id="propertyModalPrice">$0</strong>
+            <span class="property-modal-location">
+              <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+              <span id="propertyModalLocation"></span>
+            </span>
+            <p class="property-modal-desc" id="propertyModalDesc"></p>
+
+            <div class="property-modal-specs">
+              <div><strong id="propertyModalBeds">-</strong><span>Bedrooms</span></div>
+              <div><strong id="propertyModalBaths">-</strong><span>Bathrooms</span></div>
+              <div><strong id="propertyModalSqft">-</strong><span>Sq Ft</span></div>
+            </div>
+
+            <ul class="property-modal-highlights" id="propertyModalHighlights" aria-label="Property highlights"></ul>
+
+            <div class="property-modal-agent">
+              <img id="propertyModalAgentImg" src="images/agent.jpg" alt="">
+              <div>
+                <strong id="propertyModalAgentName"></strong>
+                <span id="propertyModalAgentRole"></span>
+              </div>
+            </div>
+
+            <div class="property-modal-actions">
+              <button type="button" class="property-modal-save" id="propertyModalSaveBtn" aria-pressed="false">
+                <i class="fa-regular fa-heart" aria-hidden="true"></i>
+                <span>Save Home</span>
+              </button>
+              <button type="button" class="property-modal-share" id="propertyModalShareBtn">
+                <i class="fa-solid fa-share-nodes" aria-hidden="true"></i>
+                <span>Share</span>
+              </button>
+              <button type="button" class="property-modal-calc" id="propertyModalCalcBtn" hidden>
+                <i class="fa-solid fa-calculator" aria-hidden="true"></i>
+                <span>Estimate Payment</span>
+              </button>
+              <button type="button" class="first-btn" id="propertyModalBookBtn">
+                <span>Book a Viewing</span>
+                <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+              </button>
+            </div>
+            <p class="property-modal-share-status" id="propertyModalShareStatus" role="status" hidden></p>
+          </div>
+        </div>
+      </div>
+    </dialog>
+
+    <dialog class="enquiry-modal" id="enquiryModal" closedby="any" aria-labelledby="enquiryModalTitle">
+      <div class="enquiry-modal-inner">
+        <div class="enquiry-modal-header">
+          <div>
+            <span class="section-tag">Brick House Advisory</span>
+            <h1 id="enquiryModalTitle" class="enquiry-modal-title">Book a Viewing or Enquiry</h1>
+          </div>
+          <button type="button" class="close-video" id="closeEnquiryModal" aria-label="Close enquiry form" autofocus>
+            <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+          </button>
+        </div>
+
+        <form class="enquiry-form" id="enquiryForm" novalidate>
+          <fieldset class="enquiry-type-group">
+            <legend>How can we help?</legend>
+            <div class="enquiry-pills">
+              <label class="enquiry-pill">
+                <input type="radio" name="enquiryType" value="viewing" checked>
+                <span>Schedule a Viewing</span>
+              </label>
+              <label class="enquiry-pill">
+                <input type="radio" name="enquiryType" value="listing">
+                <span>Add a Listing</span>
+              </label>
+              <label class="enquiry-pill">
+                <input type="radio" name="enquiryType" value="valuation">
+                <span>Request Valuation</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="enquiry-grid">
+            <div class="enquiry-field">
+              <label for="enqName">Full Name <span aria-hidden="true">*</span></label>
+              <input type="text" id="enqName" name="fullName" autocomplete="name" required>
+              <span class="field-error" id="enqNameError" hidden>Please enter your full name.</span>
+            </div>
+
+            <div class="enquiry-field">
+              <label for="enqEmail">Email Address <span aria-hidden="true">*</span></label>
+              <input type="email" id="enqEmail" name="email" autocomplete="email" autocorrect="off" autocapitalize="none" spellcheck="false" required>
+              <span class="field-error" id="enqEmailError" hidden>Please enter a valid email address.</span>
+            </div>
+
+            <div class="enquiry-field">
+              <label for="enqPhone">Phone Number</label>
+              <input type="tel" id="enqPhone" name="phone" autocomplete="tel" inputmode="tel">
+            </div>
+
+            <div class="enquiry-field">
+              <label for="enqDate">Preferred Date</label>
+              <input type="date" id="enqDate" name="preferredDate">
+            </div>
+          </div>
+
+          <div class="enquiry-field">
+            <label for="enqProperty">Property of Interest</label>
+            <input type="text" id="enqProperty" name="property" placeholder="Optional — e.g. Cedarwood Modern House">
+          </div>
+
+          <div class="enquiry-field">
+            <label for="enqMessage">Notes or Questions</label>
+            <textarea id="enqMessage" name="message" rows="3" placeholder="Tell us about your timeline, neighborhood preferences, or listing details."></textarea>
+          </div>
+
+          <p id="enquiryStatus" class="enquiry-status" role="status" hidden></p>
+
+          <div class="enquiry-form-actions">
+            <button type="submit" class="first-btn" id="enquirySubmitBtn">
+              <span>Send Request</span>
+              <i class="fa-solid fa-paper-plane" aria-hidden="true"></i>
+            </button>
+          </div>
+        </form>
+      </div>
+    </dialog>
+
+    <dialog class="article-modal" id="articleModal" closedby="any" aria-labelledby="articleModalTitle">
+      <div class="article-modal-inner">
+        <div class="article-modal-header">
+          <span class="section-tag" id="articleModalTag">Journal</span>
+          <button type="button" class="close-video" id="closeArticleModal" aria-label="Close article" autofocus>
+            <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+          </button>
+        </div>
+
+        <article class="article-modal-content">
+          <h1 id="articleModalTitle" class="article-modal-title">Article Title</h1>
+          <p class="article-modal-meta" id="articleModalMeta"></p>
+          <div class="article-modal-media">
+            <img id="articleModalImg" src="images/newsimage1.jpg" alt="">
+          </div>
+          <div class="article-modal-body" id="articleModalBody"></div>
+          <div class="article-modal-footer">
+            <button type="button" class="first-btn" id="articleAdvisorBtn">
+              <span>Speak With an Advisor</span>
+              <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+            </button>
+          </div>
+        </article>
+      </div>
+    </dialog>
+
+    <dialog class="compare-modal" id="compareModal" closedby="any" aria-labelledby="compareModalTitle">
+      <div class="compare-modal-inner">
+        <div class="compare-modal-header">
+          <h1 id="compareModalTitle" class="compare-modal-title">Compare Properties</h1>
+          <button type="button" class="close-video" id="closeCompareModal" aria-label="Close comparison" autofocus>
+            <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+          </button>
+        </div>
+        <div class="compare-table-wrap">
+          <table class="compare-table" id="compareTable"></table>
+        </div>
+      </div>
+    </dialog>
+
+    <dialog class="floorplan-modal" id="floorplanModal" closedby="any" aria-labelledby="floorplanModalTitle">
+      <div class="floorplan-modal-inner">
+        <div class="floorplan-modal-header">
+          <h1 id="floorplanModalTitle" class="floorplan-modal-title">Floor Plan Viewer</h1>
+          <div class="floorplan-zoom-controls" role="group" aria-label="Zoom controls">
+            <button type="button" class="fp-tool-btn" id="fpZoomOutBtn" aria-label="Zoom out">
+              <i class="fa-solid fa-minus" aria-hidden="true"></i>
+            </button>
+            <span class="fp-zoom-readout" id="fpZoomReadout" aria-live="polite">100%</span>
+            <button type="button" class="fp-tool-btn" id="fpZoomInBtn" aria-label="Zoom in">
+              <i class="fa-solid fa-plus" aria-hidden="true"></i>
+            </button>
+            <button type="button" class="fp-tool-btn fp-reset-btn" id="fpZoomResetBtn">Reset</button>
+            <button type="button" class="fp-tool-btn fp-print-btn" id="fpPrintBtn">
+              <i class="fa-solid fa-print" aria-hidden="true"></i>
+              <span>Print Spec Sheet</span>
+            </button>
+          </div>
+          <button type="button" class="close-video" id="closeFloorplanModal" aria-label="Close floor plan viewer" autofocus>
+            <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+          </button>
+        </div>
+        <div class="floorplan-modal-stage">
+          <img id="floorplanModalImg" src="images/floorplan.png" alt="">
+        </div>
+        <ul class="floorplan-modal-specs" id="floorplanModalSpecs" aria-label="Floor plan specifications"></ul>
+      </div>
+    </dialog>
+
+    <dialog class="amenity-modal" id="amenityModal" closedby="any" aria-labelledby="amenityModalTitle">
+      <div class="amenity-modal-inner">
+        <div class="amenity-modal-header">
+          <div class="amenity-modal-title-group">
+            <div class="amenity-modal-icon" id="amenityModalIcon">
+              <i class="fa-solid fa-star" aria-hidden="true"></i>
+            </div>
+            <div>
+              <span class="amenity-modal-hours" id="amenityModalHours">Open Daily</span>
+              <h1 id="amenityModalTitle" class="amenity-modal-title">Building Amenity</h1>
+            </div>
+          </div>
+          <button type="button" class="close-video" id="closeAmenityModal" aria-label="Close amenity details" autofocus>
+            <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+          </button>
+        </div>
+        <div class="amenity-modal-body">
+          <p class="amenity-modal-desc" id="amenityModalDesc"></p>
+          <ul class="amenity-modal-perks" id="amenityModalPerks" aria-label="Resident perks"></ul>
+          <div class="amenity-modal-footer">
+            <button type="button" class="first-btn" id="amenityTourBtn">
+              <span>Schedule a Building Tour</span>
+              <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+            </button>
+          </div>
         </div>
       </div>
     </dialog>
@@ -330,17 +600,23 @@
                         <div><strong>3,450</strong><span>Square Ft</span></div>
                     </div>
 
-                    <div class="about2-thumbs">
-                        <img src="images/house2.jpg" alt="Contemporary living room interior">
-                        <img src="images/house3.jpg" alt="Modern kitchen with island seating">
-                        <img src="images/house4.jpg" alt="Sunlit primary bedroom suite">
+                    <div class="about2-thumbs" role="group" aria-label="Select spotlight photo">
+                        <button type="button" class="about2-thumb-btn" aria-pressed="false" aria-label="View contemporary living room interior">
+                            <img src="images/house2.jpg" alt="Contemporary living room interior" loading="lazy" decoding="async">
+                        </button>
+                        <button type="button" class="about2-thumb-btn" aria-pressed="false" aria-label="View modern kitchen with island seating">
+                            <img src="images/house3.jpg" alt="Modern kitchen with island seating" loading="lazy" decoding="async">
+                        </button>
+                        <button type="button" class="about2-thumb-btn" aria-pressed="false" aria-label="View sunlit primary bedroom suite">
+                            <img src="images/house4.jpg" alt="Sunlit primary bedroom suite" loading="lazy" decoding="async">
+                        </button>
                     </div>
                 </div>
 
                 <div class="about2-images">
-                    <img src="images/img-main.jpg" class="img-large" alt="Exterior view of the spotlight residence">
-                    <img src="images/img-top.jpg" class="img-small top" alt="Open-concept dining and lounge area">
-                    <img src="images/img-bottom.jpg" class="img-small bottom" alt="Private terrace with evening lighting">
+                    <img src="images/img-main.jpg" class="img-large" alt="Exterior view of the spotlight residence" loading="lazy" decoding="async">
+                    <img src="images/img-top.jpg" class="img-small top" alt="Open-concept dining and lounge area" loading="lazy" decoding="async">
+                    <img src="images/img-bottom.jpg" class="img-small bottom" alt="Private terrace with evening lighting" loading="lazy" decoding="async">
                 </div>
 
             </div>
@@ -357,7 +633,7 @@
 
                 <div class="focus-card">
                     <div class="focus-icon-wrap">
-                        <img src="images/paint.png" class="paint-bg" alt="">
+                        <img src="images/paint.png" class="paint-bg" alt="" loading="lazy" decoding="async">
                         <i class="fa-solid fa-house icon-front" aria-hidden="true"></i>
                     </div>
 
@@ -369,7 +645,7 @@
 
                 <div class="focus-card active">
                     <div class="focus-icon-wrap">
-                        <img src="images/paint.png" class="paint-bg" alt="">
+                        <img src="images/paint.png" class="paint-bg" alt="" loading="lazy" decoding="async">
                         <i class="fa-solid fa-building icon-front" aria-hidden="true"></i>
                     </div>
 
@@ -380,7 +656,7 @@
 
                 <div class="focus-card">
                     <div class="focus-icon-wrap">
-                        <img src="images/paint.png" class="paint-bg" alt="">
+                        <img src="images/paint.png" class="paint-bg" alt="" loading="lazy" decoding="async">
                         <i class="fa-solid fa-tags icon-front" aria-hidden="true"></i>
                     </div>
 
@@ -394,19 +670,43 @@
         </div>
     </section>
 <!-- ================== FEATURED SECTION ================== -->
-    <section class="featured" id="property">
+    <section class="featured" id="property" tabindex="-1">
         <div class="container">
             <span class="small-title">Properties</span>
             <h2 class="big-title">Featured Listings</h2>
+
+            <div class="featured-toolbar">
+                <div class="featured-chips" role="group" aria-label="Filter featured listings">
+                    <button type="button" class="filter-chip" data-filter="all" aria-pressed="true">All Homes</button>
+                    <button type="button" class="filter-chip" data-filter="sale" aria-pressed="false">For Sale</button>
+                    <button type="button" class="filter-chip" data-filter="rent" aria-pressed="false">For Rent</button>
+                    <button type="button" class="filter-chip" data-filter="saved" aria-pressed="false">
+                        <i class="fa-solid fa-heart" aria-hidden="true"></i>
+                        <span>Saved (<span id="savedCount">0</span>)</span>
+                    </button>
+                </div>
+
+                <div class="featured-sort-wrap">
+                    <label for="featuredSort">Sort by</label>
+                    <select id="featuredSort" class="brand-select featured-sort">
+                        <option value="featured">Featured Order</option>
+                        <option value="price-asc">Price: Low to High</option>
+                        <option value="price-desc">Price: High to Low</option>
+                        <option value="sqft-desc">Largest Sq Ft</option>
+                    </select>
+                </div>
+            </div>
+
+            <p id="featuredFilterStatus" class="featured-filter-status" aria-live="polite" hidden></p>
 
       <div class="swiper featured-swiper">
     <div class="swiper-wrapper">
 
         <div class="swiper-slide">
             <!-- CARD 1 -->
-      <div class="featured-card">
+      <div class="featured-card" data-property-id="prop-1">
         <div class="featured-images">
-          <img src="images/house5.webp" alt="Terrace View Loft Apartment in Brooklyn Heights">
+          <img src="images/house5.webp" alt="Terrace View Loft Apartment in Brooklyn Heights" loading="lazy" decoding="async">
           <span class="tag rent">For Rent</span>
           <span class="location">
             <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
@@ -440,15 +740,22 @@
 
         <div class="agent-info">
           <div class="agent">
-            <img src="images/agent.jpg" alt="Elena Morales">
+            <img src="images/agent.jpg" alt="Elena Morales" loading="lazy" decoding="async">
             <div>
               <strong>Elena Morales</strong>
               <span>Senior Leasing Advisor</span>
             </div>
           </div>
           <div class="actions">
-            <i class="fa-regular fa-heart" aria-hidden="true"></i>
-            <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+            <button type="button" class="action-icon-btn favorite-btn" aria-pressed="false" aria-label="Save Terrace View Loft Apartment">
+              <i class="fa-regular fa-heart" aria-hidden="true"></i>
+            </button>
+            <button type="button" class="action-icon-btn compare-btn" aria-pressed="false" aria-label="Compare Terrace View Loft Apartment">
+              <i class="fa-solid fa-code-compare" aria-hidden="true"></i>
+            </button>
+            <button type="button" class="action-icon-btn quickview-btn" aria-label="Quick view Terrace View Loft Apartment">
+              <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+            </button>
           </div>
         </div>
       </div>
@@ -456,9 +763,9 @@
 
     <div class="swiper-slide">
         <!-- CARD 2 -->
-      <div class="featured-card">
+      <div class="featured-card" data-property-id="prop-2">
         <div class="featured-images">
-          <img src="images/house6.webp" alt="Cedarwood Modern House in Westbury">
+          <img src="images/house6.webp" alt="Cedarwood Modern House in Westbury" loading="lazy" decoding="async">
           <span class="tag sale">For Sale</span>
           <span class="location">
             <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
@@ -492,15 +799,22 @@
 
         <div class="agent-info">
           <div class="agent">
-            <img src="images/agent.jpg" alt="Marcus Chen">
+            <img src="images/agent.jpg" alt="Marcus Chen" loading="lazy" decoding="async">
             <div>
               <strong>Marcus Chen</strong>
               <span>Listing Specialist</span>
             </div>
           </div>
           <div class="actions">
-            <i class="fa-regular fa-heart" aria-hidden="true"></i>
-            <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+            <button type="button" class="action-icon-btn favorite-btn" aria-pressed="false" aria-label="Save Cedarwood Modern House">
+              <i class="fa-regular fa-heart" aria-hidden="true"></i>
+            </button>
+            <button type="button" class="action-icon-btn compare-btn" aria-pressed="false" aria-label="Compare Cedarwood Modern House">
+              <i class="fa-solid fa-code-compare" aria-hidden="true"></i>
+            </button>
+            <button type="button" class="action-icon-btn quickview-btn" aria-label="Quick view Cedarwood Modern House">
+              <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+            </button>
           </div>
         </div>
       </div>
@@ -508,9 +822,9 @@
 
     <div class="swiper-slide">
         <!-- CARD 3 -->
-      <div class="featured-card">
+      <div class="featured-card" data-property-id="prop-3">
         <div class="featured-images">
-          <img src="images/house7.webp" alt="Parkside Courtyard Apartment in Belmont Gardens">
+          <img src="images/house7.webp" alt="Parkside Courtyard Apartment in Belmont Gardens" loading="lazy" decoding="async">
           <span class="tag rent">For Rent</span>
           <span class="location">
             <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
@@ -544,15 +858,22 @@
 
         <div class="agent-info">
           <div class="agent">
-            <img src="images/agent.jpg" alt="Claire Bennett">
+            <img src="images/agent.jpg" alt="Claire Bennett" loading="lazy" decoding="async">
             <div>
               <strong>Claire Bennett</strong>
               <span>Rental Consultant</span>
             </div>
           </div>
           <div class="actions">
-            <i class="fa-regular fa-heart" aria-hidden="true"></i>
-            <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+            <button type="button" class="action-icon-btn favorite-btn" aria-pressed="false" aria-label="Save Parkside Courtyard Apartment">
+              <i class="fa-regular fa-heart" aria-hidden="true"></i>
+            </button>
+            <button type="button" class="action-icon-btn compare-btn" aria-pressed="false" aria-label="Compare Parkside Courtyard Apartment">
+              <i class="fa-solid fa-code-compare" aria-hidden="true"></i>
+            </button>
+            <button type="button" class="action-icon-btn quickview-btn" aria-label="Quick view Parkside Courtyard Apartment">
+              <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+            </button>
           </div>
         </div>
       </div>
@@ -560,9 +881,9 @@
 
     <div class="swiper-slide">
         <!-- CARD 4 -->
-      <div class="featured-card">
+      <div class="featured-card" data-property-id="prop-4">
         <div class="featured-images">
-          <img src="images/house8.webp" alt="Oakridge Luxury Villa in Rego Park">
+          <img src="images/house8.webp" alt="Oakridge Luxury Villa in Rego Park" loading="lazy" decoding="async">
           <span class="tag sale">For Sale</span>
           <span class="location">
             <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
@@ -596,15 +917,22 @@
 
         <div class="agent-info">
           <div class="agent">
-            <img src="images/agent.jpg" alt="David Patel">
+            <img src="images/agent.jpg" alt="David Patel" loading="lazy" decoding="async">
             <div>
               <strong>David Patel</strong>
               <span>Luxury Estates Broker</span>
             </div>
           </div>
           <div class="actions">
-            <i class="fa-regular fa-heart" aria-hidden="true"></i>
-            <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+            <button type="button" class="action-icon-btn favorite-btn" aria-pressed="false" aria-label="Save Oakridge Luxury Villa">
+              <i class="fa-regular fa-heart" aria-hidden="true"></i>
+            </button>
+            <button type="button" class="action-icon-btn compare-btn" aria-pressed="false" aria-label="Compare Oakridge Luxury Villa">
+              <i class="fa-solid fa-code-compare" aria-hidden="true"></i>
+            </button>
+            <button type="button" class="action-icon-btn quickview-btn" aria-label="Quick view Oakridge Luxury Villa">
+              <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+            </button>
           </div>
         </div>
       </div>
@@ -612,9 +940,9 @@
 
     <div class="swiper-slide">
             <!-- CARD 5 -->
-      <div class="featured-card">
+      <div class="featured-card" data-property-id="prop-5">
         <div class="featured-images">
-          <img src="images/house6.webp" alt="Mercer Glass Penthouse in Brooklyn Heights">
+          <img src="images/house6.webp" alt="Mercer Glass Penthouse in Brooklyn Heights" loading="lazy" decoding="async">
           <span class="tag sale">For Sale</span>
           <span class="location">
             <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
@@ -648,15 +976,22 @@
 
         <div class="agent-info">
           <div class="agent">
-            <img src="images/agent.jpg" alt="Elena Morales">
+            <img src="images/agent.jpg" alt="Elena Morales" loading="lazy" decoding="async">
             <div>
               <strong>Elena Morales</strong>
               <span>Senior Broker</span>
             </div>
           </div>
           <div class="actions">
-            <i class="fa-regular fa-heart" aria-hidden="true"></i>
-            <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+            <button type="button" class="action-icon-btn favorite-btn" aria-pressed="false" aria-label="Save Mercer Glass Penthouse">
+              <i class="fa-regular fa-heart" aria-hidden="true"></i>
+            </button>
+            <button type="button" class="action-icon-btn compare-btn" aria-pressed="false" aria-label="Compare Mercer Glass Penthouse">
+              <i class="fa-solid fa-code-compare" aria-hidden="true"></i>
+            </button>
+            <button type="button" class="action-icon-btn quickview-btn" aria-label="Quick view Mercer Glass Penthouse">
+              <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+            </button>
           </div>
         </div>
       </div>
@@ -664,9 +999,9 @@
 
     <div class="swiper-slide">
             <!-- CARD 6 -->
-      <div class="featured-card">
+      <div class="featured-card" data-property-id="prop-6">
         <div class="featured-images">
-          <img src="images/house10.webp" alt="Garden Pavilion Family House in Westbury">
+          <img src="images/house10.webp" alt="Garden Pavilion Family House in Westbury" loading="lazy" decoding="async">
           <span class="tag rent">For Rent</span>
           <span class="location">
             <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
@@ -700,15 +1035,22 @@
 
         <div class="agent-info">
           <div class="agent">
-            <img src="images/agent.jpg" alt="Marcus Chen">
+            <img src="images/agent.jpg" alt="Marcus Chen" loading="lazy" decoding="async">
             <div>
               <strong>Marcus Chen</strong>
               <span>Estate Advisor</span>
             </div>
           </div>
           <div class="actions">
-            <i class="fa-regular fa-heart" aria-hidden="true"></i>
-            <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+            <button type="button" class="action-icon-btn favorite-btn" aria-pressed="false" aria-label="Save Garden Pavilion Family House">
+              <i class="fa-regular fa-heart" aria-hidden="true"></i>
+            </button>
+            <button type="button" class="action-icon-btn compare-btn" aria-pressed="false" aria-label="Compare Garden Pavilion Family House">
+              <i class="fa-solid fa-code-compare" aria-hidden="true"></i>
+            </button>
+            <button type="button" class="action-icon-btn quickview-btn" aria-label="Quick view Garden Pavilion Family House">
+              <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+            </button>
           </div>
         </div>
       </div>
@@ -721,38 +1063,395 @@
   </div>
 </section>
 
+<!-- ================== MORTGAGE CALCULATOR SECTION ================== -->
+<section class="mortgage-section" id="calculator" tabindex="-1" aria-labelledby="mortgageHeading">
+  <div class="container">
+    <div class="mortgage-header">
+      <span class="section-tag">Payment Estimator</span>
+      <h2 id="mortgageHeading">Mortgage Calculator</h2>
+      <p>Adjust price, down payment, rate, and loan term to estimate your monthly payment instantly.</p>
+    </div>
+
+    <div class="mortgage-grid">
+      <form class="mortgage-controls" id="mortgageForm" aria-labelledby="mortgageHeading">
+        <div class="slider-group">
+          <div class="slider-label-row">
+            <label for="calcPrice">Home Price</label>
+            <output for="calcPrice" id="calcPriceVal">$1,290,000</output>
+          </div>
+          <input type="range" id="calcPrice" name="price" min="250000" max="5000000" step="10000" value="1290000">
+        </div>
+
+        <div class="slider-group">
+          <div class="slider-label-row">
+            <label for="calcDown">Down Payment</label>
+            <output for="calcDown" id="calcDownVal">20% ($258,000)</output>
+          </div>
+          <input type="range" id="calcDown" name="down" min="5" max="50" step="1" value="20">
+        </div>
+
+        <div class="slider-group">
+          <div class="slider-label-row">
+            <label for="calcRate">Interest Rate</label>
+            <output for="calcRate" id="calcRateVal">6.2%</output>
+          </div>
+          <input type="range" id="calcRate" name="rate" min="2.5" max="10" step="0.1" value="6.2">
+        </div>
+
+        <fieldset class="term-fieldset">
+          <legend>Loan Term</legend>
+          <div class="term-pills">
+            <label class="term-pill">
+              <input type="radio" name="loanTerm" value="15">
+              <span>15 Years</span>
+            </label>
+            <label class="term-pill">
+              <input type="radio" name="loanTerm" value="20">
+              <span>20 Years</span>
+            </label>
+            <label class="term-pill">
+              <input type="radio" name="loanTerm" value="30" checked>
+              <span>30 Years</span>
+            </label>
+          </div>
+        </fieldset>
+      </form>
+
+      <div class="mortgage-summary">
+        <span class="calc-property-badge" id="calcPropertyBadge" hidden></span>
+        <span class="mortgage-summary-label">Estimated Monthly Payment</span>
+        <strong class="mortgage-total" id="calcMonthlyTotal">$7,498</strong>
+
+        <div class="mortgage-bar" aria-hidden="true">
+          <span class="mortgage-bar-principal" id="calcBarPrincipal"></span>
+          <span class="mortgage-bar-interest" id="calcBarInterest"></span>
+        </div>
+        <div class="mortgage-legend">
+          <span><i class="legend-dot principal" aria-hidden="true"></i>Principal</span>
+          <span><i class="legend-dot interest" aria-hidden="true"></i>Interest</span>
+        </div>
+
+        <dl class="mortgage-breakdown">
+          <div>
+            <dt>Loan Amount</dt>
+            <dd id="calcLoanAmount">$1,032,000</dd>
+          </div>
+          <div>
+            <dt>Principal &amp; Interest / mo</dt>
+            <dd id="calcPI">$6,321</dd>
+          </div>
+          <div>
+            <dt>Est. Tax &amp; Insurance / mo</dt>
+            <dd id="calcTaxIns">$1,177</dd>
+          </div>
+          <div>
+            <dt>Total Interest Paid</dt>
+            <dd id="calcTotalInterest">$1,243,540</dd>
+          </div>
+        </dl>
+
+        <button type="button" class="mortgage-cta" id="calcAdvisorBtn" data-open-enquiry="viewing">
+          <span>Pre-Qualify With an Advisor</span>
+          <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================== NEIGHBORHOOD GUIDE SECTION ================== -->
+<section class="neighborhood-section" id="neighborhoods" tabindex="-1" aria-labelledby="neighborhoodHeading">
+  <div class="container">
+    <div class="neighborhood-header">
+      <span class="section-tag">Local Explorer</span>
+      <h2 id="neighborhoodHeading">Neighborhood Guide</h2>
+      <p>Select a pin on our metro map to compare walkability, transit commutes, average pricing, and active Brick House listings.</p>
+    </div>
+
+    <div class="neighborhood-grid">
+      <div class="neighborhood-map-card" role="group" aria-label="Interactive neighborhood map">
+        <svg class="neighborhood-svg" viewBox="0 0 640 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <rect class="map-bg" width="640" height="420" />
+          <g class="map-grid-lines">
+            <line x1="0" y1="84" x2="640" y2="84" />
+            <line x1="0" y1="168" x2="640" y2="168" />
+            <line x1="0" y1="252" x2="640" y2="252" />
+            <line x1="0" y1="336" x2="640" y2="336" />
+            <line x1="128" y1="0" x2="128" y2="420" />
+            <line x1="256" y1="0" x2="256" y2="420" />
+            <line x1="384" y1="0" x2="384" y2="420" />
+            <line x1="512" y1="0" x2="512" y2="420" />
+          </g>
+          <path class="map-water" d="M 0 300 C 120 285, 195 345, 290 320 C 375 298, 430 375, 640 340 L 640 420 L 0 420 Z" />
+          <path class="map-park" d="M 76 58 Q 148 30 202 88 T 156 174 Q 88 184 56 126 Z" />
+          <path class="map-park" d="M 412 196 Q 486 172 524 226 Q 538 278 468 292 Q 402 276 412 196 Z" />
+          <path class="map-park" d="M 294 64 Q 340 44 374 82 Q 368 126 318 122 Q 282 104 294 64 Z" />
+          <path class="map-road-major" d="M 0 218 Q 180 184 340 206 T 640 162" />
+          <path class="map-road-major" d="M 192 0 Q 226 150 264 252 T 348 420" />
+          <path class="map-road-minor" d="M 38 30 L 580 142" />
+          <path class="map-road-minor" d="M 476 0 L 420 420" />
+          <path class="map-road-minor" d="M 88 332 L 560 44" />
+        </svg>
+
+        <span class="map-compass" aria-hidden="true">
+          <i class="fa-solid fa-compass"></i>
+          <span>N</span>
+        </span>
+
+        <button type="button" class="map-pin" data-area="belmont-gardens" aria-pressed="false" aria-label="Select Belmont Gardens, Chicago">
+          <span class="map-pin-dot" aria-hidden="true"></span>
+          <span class="map-pin-label">Belmont Gardens</span>
+        </button>
+
+        <button type="button" class="map-pin" data-area="brooklyn-heights" aria-pressed="true" aria-label="Select Brooklyn Heights, NY">
+          <span class="map-pin-dot" aria-hidden="true"></span>
+          <span class="map-pin-label">Brooklyn Heights</span>
+        </button>
+
+        <button type="button" class="map-pin" data-area="rego-park" aria-pressed="false" aria-label="Select Rego Park, Queens">
+          <span class="map-pin-dot" aria-hidden="true"></span>
+          <span class="map-pin-label">Rego Park</span>
+        </button>
+
+        <button type="button" class="map-pin" data-area="westbury" aria-pressed="false" aria-label="Select Westbury, New York">
+          <span class="map-pin-dot" aria-hidden="true"></span>
+          <span class="map-pin-label">Westbury</span>
+        </button>
+      </div>
+
+      <div class="neighborhood-detail-card" aria-live="polite">
+        <div class="neighborhood-detail-top">
+          <span class="neighborhood-region" id="nbRegion">Brooklyn, NY</span>
+          <span class="neighborhood-count" id="nbCount">2 Active Listings</span>
+        </div>
+
+        <h3 id="nbName">Brooklyn Heights, NY</h3>
+        <p id="nbDesc">Historic brownstone blocks meet waterfront promenades and direct subway access to Lower Manhattan, prized for quiet leafy streets and timeless architecture.</p>
+
+        <dl class="neighborhood-metrics">
+          <div>
+            <dt>Walk Score</dt>
+            <dd id="nbWalk">96 / 100</dd>
+          </div>
+          <div>
+            <dt>Transit</dt>
+            <dd id="nbTransit">12 min to FiDi</dd>
+          </div>
+          <div>
+            <dt>Avg. Price</dt>
+            <dd id="nbPrice">$1.85M</dd>
+          </div>
+        </dl>
+
+        <ul class="neighborhood-highlights" id="nbHighlights" aria-label="Neighborhood highlights">
+          <li>Brooklyn Bridge Park Promenade</li>
+          <li>Direct 2/3, 4/5 &amp; A/C Express Lines</li>
+          <li>Artisan cafes &amp; local boutiques</li>
+        </ul>
+
+        <div class="neighborhood-actions">
+          <button type="button" class="first-btn" id="nbViewHomesBtn">
+            <span>View Homes Here</span>
+            <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+          </button>
+          <button type="button" class="property-modal-save" id="nbAdvisorBtn">
+            <i class="fa-solid fa-comments" aria-hidden="true"></i>
+            <span>Ask a Local Advisor</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ================== APARTMENT SKETCH SECTION ================== -->
 
   <section class="apartment-sketch-section">
     <span class="apartment-section-title">Floor Plans</span>
     <h2>Residence Floor Plans</h2>
 
-    <nav class="plan-tabs" aria-label="Floor plan options">
-      <a href="#">The Studio</a>
-      <a href="#" class="active">Deluxe Suite</a>
-      <a href="#">Penthouse</a>
-      <a href="#">Garden Residence</a>
-      <a href="#">Double Height</a>
-    </nav>
+    <div class="plan-tabs" role="tablist" aria-label="Residence floor plans">
+      <button type="button" role="tab" id="plan-tab-studio" aria-selected="false" tabindex="-1">The Studio</button>
+      <button type="button" role="tab" id="plan-tab-deluxe" aria-selected="true" tabindex="0">Deluxe Suite</button>
+      <button type="button" role="tab" id="plan-tab-penthouse" aria-selected="false" tabindex="-1">Penthouse</button>
+      <button type="button" role="tab" id="plan-tab-garden" aria-selected="false" tabindex="-1">Garden Residence</button>
+      <button type="button" role="tab" id="plan-tab-double" aria-selected="false" tabindex="-1">Double Height</button>
+    </div>
 
-    <div class="plan-contents">
-
-      <div class="plan-infos">
-        <h3>Deluxe Suite</h3>
-        <p>Designed for effortless flow between entertaining and quiet retreat, the Deluxe Suite maximizes natural daylight with an expansive corner lounge, chef-ready kitchen, and private outdoor balcony.</p>
-
-        <ul class="plan-details">
-          <li><span>Total Area ------------------------------------------------- 2,800 Sq. Ft</span></li>
-          <li><span>Primary Bedroom ----------------------------------------- 320 Sq. Ft</span></li>
-          <li><span>Bathrooms ------------------------------------------------- 2.5 Baths</span></li>
-          <li><span>Balcony / Pets --------------------------------------------- Allowed</span></li>
-          <li><span>Living Lounge --------------------------------------------- 650 Sq. Ft</span></li>
-          
-        </ul>
+    <div class="plan-panels">
+      <div class="plan-panel" role="tabpanel" aria-labelledby="plan-tab-studio" hidden="until-found">
+        <div class="plan-contents">
+          <div class="plan-infos">
+            <h3>The Studio</h3>
+            <p>A smart, light-filled urban residence combining open-plan living with custom built-in storage, acoustic glazing, and a sleek galley kitchen designed for effortless city living.</p>
+            <ul class="plan-details">
+              <li><span>Total Area ------------------------------------------------- 920 Sq. Ft</span></li>
+              <li><span>Primary Bedroom ----------------------------------------- Open Alcove</span></li>
+              <li><span>Bathrooms ------------------------------------------------- 1 Full Bath</span></li>
+              <li><span>Balcony / Pets --------------------------------------------- Pets Allowed</span></li>
+              <li><span>Living Lounge --------------------------------------------- 380 Sq. Ft</span></li>
+            </ul>
+            <div class="plan-info-actions">
+              <button type="button" class="plan-zoom-btn">
+                <i class="fa-solid fa-magnifying-glass-plus" aria-hidden="true"></i>
+                <span>Inspect Floor Plan</span>
+              </button>
+              <button type="button" class="plan-print-btn">
+                <i class="fa-solid fa-print" aria-hidden="true"></i>
+                <span>Print Spec Sheet</span>
+              </button>
+            </div>
+          </div>
+          <div class="floorplan-image">
+            <button type="button" class="floorplan-zoom-trigger" aria-label="Zoom The Studio floor plan">
+              <img src="images/floorplan.png" alt="The Studio architectural floor plan" loading="lazy" decoding="async">
+              <span class="floorplan-zoom-hint">
+                <i class="fa-solid fa-magnifying-glass-plus" aria-hidden="true"></i>
+                <span>Click to zoom</span>
+              </span>
+            </button>
+          </div>
+        </div>
       </div>
 
-      <div class="floorplan-image">
-        <img src="images/floorplan.png" alt="Deluxe Suite architectural floor plan">
+      <div class="plan-panel" role="tabpanel" aria-labelledby="plan-tab-deluxe" tabindex="0">
+        <div class="plan-contents">
+          <div class="plan-infos">
+            <h3>Deluxe Suite</h3>
+            <p>Designed for effortless flow between entertaining and quiet retreat, the Deluxe Suite maximizes natural daylight with an expansive corner lounge, chef-ready kitchen, and private outdoor balcony.</p>
+            <ul class="plan-details">
+              <li><span>Total Area ------------------------------------------------- 2,800 Sq. Ft</span></li>
+              <li><span>Primary Bedroom ----------------------------------------- 320 Sq. Ft</span></li>
+              <li><span>Bathrooms ------------------------------------------------- 2.5 Baths</span></li>
+              <li><span>Balcony / Pets --------------------------------------------- Allowed</span></li>
+              <li><span>Living Lounge --------------------------------------------- 650 Sq. Ft</span></li>
+            </ul>
+            <div class="plan-info-actions">
+              <button type="button" class="plan-zoom-btn">
+                <i class="fa-solid fa-magnifying-glass-plus" aria-hidden="true"></i>
+                <span>Inspect Floor Plan</span>
+              </button>
+              <button type="button" class="plan-print-btn">
+                <i class="fa-solid fa-print" aria-hidden="true"></i>
+                <span>Print Spec Sheet</span>
+              </button>
+            </div>
+          </div>
+          <div class="floorplan-image">
+            <button type="button" class="floorplan-zoom-trigger" aria-label="Zoom Deluxe Suite floor plan">
+              <img src="images/floorplan.png" alt="Deluxe Suite architectural floor plan" loading="lazy" decoding="async">
+              <span class="floorplan-zoom-hint">
+                <i class="fa-solid fa-magnifying-glass-plus" aria-hidden="true"></i>
+                <span>Click to zoom</span>
+              </span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="plan-panel" role="tabpanel" aria-labelledby="plan-tab-penthouse" hidden="until-found">
+        <div class="plan-contents">
+          <div class="plan-infos">
+            <h3>Penthouse</h3>
+            <p>Crowning the top floor with panoramic skyline exposure, the Penthouse offers direct private elevator entry, a wraparound dining terrace, and a serene primary wing with walk-in dressing room.</p>
+            <ul class="plan-details">
+              <li><span>Total Area ------------------------------------------------- 4,250 Sq. Ft</span></li>
+              <li><span>Primary Bedroom ----------------------------------------- 490 Sq. Ft</span></li>
+              <li><span>Bathrooms ------------------------------------------------- 4.5 Baths</span></li>
+              <li><span>Balcony / Pets --------------------------------------------- Roof Terrace &amp; Pets</span></li>
+              <li><span>Living Lounge --------------------------------------------- 1,120 Sq. Ft</span></li>
+            </ul>
+            <div class="plan-info-actions">
+              <button type="button" class="plan-zoom-btn">
+                <i class="fa-solid fa-magnifying-glass-plus" aria-hidden="true"></i>
+                <span>Inspect Floor Plan</span>
+              </button>
+              <button type="button" class="plan-print-btn">
+                <i class="fa-solid fa-print" aria-hidden="true"></i>
+                <span>Print Spec Sheet</span>
+              </button>
+            </div>
+          </div>
+          <div class="floorplan-image">
+            <button type="button" class="floorplan-zoom-trigger" aria-label="Zoom Penthouse floor plan">
+              <img src="images/floorplan.png" alt="Penthouse architectural floor plan" loading="lazy" decoding="async">
+              <span class="floorplan-zoom-hint">
+                <i class="fa-solid fa-magnifying-glass-plus" aria-hidden="true"></i>
+                <span>Click to zoom</span>
+              </span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="plan-panel" role="tabpanel" aria-labelledby="plan-tab-garden" hidden="until-found">
+        <div class="plan-contents">
+          <div class="plan-infos">
+            <h3>Garden Residence</h3>
+            <p>Seamless indoor-outdoor living opens straight onto a landscaped private courtyard, pairing ground-floor convenience with three spacious bedrooms and a shaded cedar dining pavilion.</p>
+            <ul class="plan-details">
+              <li><span>Total Area ------------------------------------------------- 3,150 Sq. Ft</span></li>
+              <li><span>Primary Bedroom ----------------------------------------- 340 Sq. Ft</span></li>
+              <li><span>Bathrooms ------------------------------------------------- 3 Full Baths</span></li>
+              <li><span>Balcony / Pets --------------------------------------------- Private Courtyard</span></li>
+              <li><span>Living Lounge --------------------------------------------- 720 Sq. Ft</span></li>
+            </ul>
+            <div class="plan-info-actions">
+              <button type="button" class="plan-zoom-btn">
+                <i class="fa-solid fa-magnifying-glass-plus" aria-hidden="true"></i>
+                <span>Inspect Floor Plan</span>
+              </button>
+              <button type="button" class="plan-print-btn">
+                <i class="fa-solid fa-print" aria-hidden="true"></i>
+                <span>Print Spec Sheet</span>
+              </button>
+            </div>
+          </div>
+          <div class="floorplan-image">
+            <button type="button" class="floorplan-zoom-trigger" aria-label="Zoom Garden Residence floor plan">
+              <img src="images/floorplan.png" alt="Garden Residence architectural floor plan" loading="lazy" decoding="async">
+              <span class="floorplan-zoom-hint">
+                <i class="fa-solid fa-magnifying-glass-plus" aria-hidden="true"></i>
+                <span>Click to zoom</span>
+              </span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="plan-panel" role="tabpanel" aria-labelledby="plan-tab-double" hidden="until-found">
+        <div class="plan-contents">
+          <div class="plan-infos">
+            <h3>Double Height</h3>
+            <p>Dramatic 20-foot ceilings and floor-to-ceiling south-facing windows flood this duplex residence with daylight, anchored by a sculptural floating staircase and mezzanine library overlook.</p>
+            <ul class="plan-details">
+              <li><span>Total Area ------------------------------------------------- 3,680 Sq. Ft</span></li>
+              <li><span>Primary Bedroom ----------------------------------------- 390 Sq. Ft</span></li>
+              <li><span>Bathrooms ------------------------------------------------- 3.5 Baths</span></li>
+              <li><span>Balcony / Pets --------------------------------------------- Dual Balconies</span></li>
+              <li><span>Living Lounge --------------------------------------------- 890 Sq. Ft</span></li>
+            </ul>
+            <div class="plan-info-actions">
+              <button type="button" class="plan-zoom-btn">
+                <i class="fa-solid fa-magnifying-glass-plus" aria-hidden="true"></i>
+                <span>Inspect Floor Plan</span>
+              </button>
+              <button type="button" class="plan-print-btn">
+                <i class="fa-solid fa-print" aria-hidden="true"></i>
+                <span>Print Spec Sheet</span>
+              </button>
+            </div>
+          </div>
+          <div class="floorplan-image">
+            <button type="button" class="floorplan-zoom-trigger" aria-label="Zoom Double Height floor plan">
+              <img src="images/floorplan.png" alt="Double Height architectural floor plan" loading="lazy" decoding="async">
+              <span class="floorplan-zoom-hint">
+                <i class="fa-solid fa-magnifying-glass-plus" aria-hidden="true"></i>
+                <span>Click to zoom</span>
+              </span>
+            </button>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -774,53 +1473,53 @@
 
     <div class="amenities-grid">
 
-      <div class="amenities-card">
+      <button type="button" class="amenities-card" data-amenity-id="parking" aria-label="Learn more about EV-Ready Parking">
       <div class="amenities-icon"><i class="fa fa-car" aria-hidden="true"></i></div>
-      <h3>EV-Ready Parking</h3>
-      <div class="arrow"><i class="fa fa-arrow-right" aria-hidden="true"></i></div>
-      </div>
+      <span class="amenities-card-title">EV-Ready Parking</span>
+      <div class="arrow" aria-hidden="true"><i class="fa fa-arrow-right"></i></div>
+      </button>
 
-      <div class="amenities-card">
+      <button type="button" class="amenities-card" data-amenity-id="pool" aria-label="Learn more about Swimming Pool">
       <div class="amenities-icon"><i class="fa fa-swimming-pool" aria-hidden="true"></i></div>
-      <h3>Swimming Pool</h3>
-      <div class="arrow"><i class="fa fa-arrow-right" aria-hidden="true"></i></div>
-      </div>
+      <span class="amenities-card-title">Swimming Pool</span>
+      <div class="arrow" aria-hidden="true"><i class="fa fa-arrow-right"></i></div>
+      </button>
 
-      <div class="amenities-card">
+      <button type="button" class="amenities-card" data-amenity-id="security" aria-label="Learn more about Private Security">
       <div class="amenities-icon"><i class="fa fa-shield-halved" aria-hidden="true"></i></div>
-      <h3>Private Security</h3>
-      <div class="arrow"><i class="fa fa-arrow-right" aria-hidden="true"></i></div>
-      </div>
+      <span class="amenities-card-title">Private Security</span>
+      <div class="arrow" aria-hidden="true"><i class="fa fa-arrow-right"></i></div>
+      </button>
 
-      <div class="amenities-card">
+      <button type="button" class="amenities-card" data-amenity-id="medical" aria-label="Learn more about Wellness &amp; Medical">
       <div class="amenities-icon"><i class="fa fa-stethoscope" aria-hidden="true"></i></div>
-      <h3>Wellness &amp; Medical</h3>
-      <div class="arrow"><i class="fa fa-arrow-right" aria-hidden="true"></i></div>
-      </div>
+      <span class="amenities-card-title">Wellness &amp; Medical</span>
+      <div class="arrow" aria-hidden="true"><i class="fa fa-arrow-right"></i></div>
+      </button>
 
-      <div class="amenities-card">
+      <button type="button" class="amenities-card" data-amenity-id="library" aria-label="Learn more about Resident Library">
       <div class="amenities-icon"><i class="fa fa-book" aria-hidden="true"></i></div>
-      <h3>Resident Library</h3>
-      <div class="arrow"><i class="fa fa-arrow-right" aria-hidden="true"></i></div>
-      </div>
+      <span class="amenities-card-title">Resident Library</span>
+      <div class="arrow" aria-hidden="true"><i class="fa fa-arrow-right"></i></div>
+      </button>
 
-      <div class="amenities-card">
+      <button type="button" class="amenities-card" data-amenity-id="suites" aria-label="Learn more about Guest Suites">
       <div class="amenities-icon"><i class="fa fa-bed" aria-hidden="true"></i></div>
-      <h3>Guest Suites</h3>
-      <div class="arrow"><i class="fa fa-arrow-right" aria-hidden="true"></i></div>
-      </div>
+      <span class="amenities-card-title">Guest Suites</span>
+      <div class="arrow" aria-hidden="true"><i class="fa fa-arrow-right"></i></div>
+      </button>
 
-      <div class="amenities-card">
+      <button type="button" class="amenities-card" data-amenity-id="smart" aria-label="Learn more about Smart Homes">
       <div class="amenities-icon"><i class="fa fa-house-signal" aria-hidden="true"></i></div>
-      <h3>Smart Homes</h3>
-      <div class="arrow"><i class="fa fa-arrow-right" aria-hidden="true"></i></div>
-      </div>
+      <span class="amenities-card-title">Smart Homes</span>
+      <div class="arrow" aria-hidden="true"><i class="fa fa-arrow-right"></i></div>
+      </button>
 
-      <div class="amenities-card">
+      <button type="button" class="amenities-card" data-amenity-id="playland" aria-label="Learn more about Children's Play Area">
       <div class="amenities-icon"><i class="fa fa-child-reaching" aria-hidden="true"></i></div>
-      <h3>Children's Play Area</h3>
-      <div class="arrow"><i class="fa fa-arrow-right" aria-hidden="true"></i></div>
-      </div>
+      <span class="amenities-card-title">Children's Play Area</span>
+      <div class="arrow" aria-hidden="true"><i class="fa fa-arrow-right"></i></div>
+      </button>
 
     </div>
   </section>
@@ -840,7 +1539,7 @@
           Brick House guided us through every step of buying our first brownstone. Their neighborhood knowledge and negotiation saved us weeks and real value.
         </p>
         <div class="user">
-          <img src="images/avatar1.jpg" alt="Daniel Brooks">
+          <img src="images/avatar1.jpg" alt="Daniel Brooks" loading="lazy" decoding="async">
         
 
         <div>
@@ -856,7 +1555,7 @@
           Relocating to New York felt overwhelming until we met Elena. She shortlisted five apartments matching our brief and closed our lease in four days.
         </p>
         <div class="user">
-          <img src="images/avatar2.webp" alt="Priya Nair">
+          <img src="images/avatar2.webp" alt="Priya Nair" loading="lazy" decoding="async">
         
 
         <div>
@@ -872,7 +1571,7 @@
           Their architectural staging and photography drew four strong offers during our opening weekend. Clear, responsive, and trustworthy from start to finish.
         </p>
         <div class="user">
-          <img src="images/avatar3.jpg" alt="Hannah Lindqvist">
+          <img src="images/avatar3.jpg" alt="Hannah Lindqvist" loading="lazy" decoding="async">
         
 
         <div>
@@ -886,10 +1585,65 @@
 
   </section>
 
+  <!-- ================== FAQ SECTION ================== -->
+  <section class="faq-section" id="faq" tabindex="-1" aria-labelledby="faqHeading">
+    <div class="container">
+      <div class="faq-header">
+        <span class="section-tag">Common Questions</span>
+        <h2 id="faqHeading">Frequently Asked Questions</h2>
+        <p>Clear answers on buying, renting, scheduling private viewings, and financing with Brick House.</p>
+      </div>
+
+      <div class="faq-list">
+        <details class="faq-item" name="brickhouse-faq" open>
+          <summary>How do I schedule a private property tour?</summary>
+          <div class="faq-answer">
+            <p>Click <strong>Book a Viewing</strong> on any listing detail modal or use the <strong>Add Listing</strong> button in the header to pick your preferred date and property. Our advisory desk confirms every in-person or live video tour within one business day.</p>
+          </div>
+        </details>
+
+        <details class="faq-item" name="brickhouse-faq">
+          <summary>What documents should I prepare before making an offer?</summary>
+          <div class="faq-answer">
+            <p>Buyers should have a current mortgage pre-approval letter (or proof of funds for cash offers), valid photo identification, and a preferred closing window. For rentals, bring recent pay stubs, a credit summary, and landlord references.</p>
+          </div>
+        </details>
+
+        <details class="faq-item" name="brickhouse-faq">
+          <summary>Are the monthly payments in the Mortgage Calculator exact?</summary>
+          <div class="faq-answer">
+            <p>The calculator provides a fast estimate including principal, interest, and an estimated 1.1% annual property tax and insurance allowance. Final figures depend on your lender's exact rate, HOA or common charges, and local tax assessments.</p>
+          </div>
+        </details>
+
+        <details class="faq-item" name="brickhouse-faq">
+          <summary>Do Brick House residences allow pets and EV charging?</summary>
+          <div class="faq-answer">
+            <p>Yes — most featured residences are pet-friendly and include access to Level-2 EV-ready garage stalls. Click any home card or building amenity tile to verify specific pet policies, ceiling heights, and parking availability.</p>
+          </div>
+        </details>
+
+        <details class="faq-item" name="brickhouse-faq">
+          <summary>Can I share a listing or compare multiple homes side-by-side?</summary>
+          <div class="faq-answer">
+            <p>Use the compare icon on up to three featured listing cards to open a side-by-side specification table with computed price per square foot. Inside any property detail view, tap <strong>Share</strong> to copy a direct link that opens straight to that residence.</p>
+          </div>
+        </details>
+
+        <details class="faq-item" name="brickhouse-faq">
+          <summary>What does Brick House include when selling my property?</summary>
+          <div class="faq-answer">
+            <p>Sellers receive a data-backed neighborhood valuation, architectural staging direction, editorial photography and video tours, targeted buyer outreach, and full contract-to-closing representation by a dedicated senior broker.</p>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
   <!-- ================== NEWS SECTION ================== -->
    <div class="dream-home-search">
 
-  <section class="news-feed" id="news">
+  <section class="news-feed" id="news" tabindex="-1">
     <div class="container">
       <span class="news-title">Market Journal</span>
       <h2>Latest Real Estate Insights</h2>
@@ -898,7 +1652,7 @@
 
       <!--CARD 1-->
       <div class="news-card">
-        <img src="images/newsimage1.jpg" alt="Bright modern living room showcasing architectural upgrades">
+        <img src="images/newsimage1.jpg" alt="Bright modern living room showcasing architectural upgrades" loading="lazy" decoding="async">
         <div class="news-content">
           <div class="news-card-info">
             <span><i class="fa fa-user" aria-hidden="true"></i> by: Brick House Editorial</span>
@@ -907,14 +1661,14 @@
           <h3>7 Architectural Upgrades That Boost Home Resale Value</h3>
           <div class="news-card-info2">
             <span><i class="fa fa-calendar" aria-hidden="true"></i> November 14, 2026</span>
-            <a href="#contact">READ MORE <i class="fa fa-arrow-right" aria-hidden="true"></i></a>
+            <button type="button" class="news-read-btn" data-article-id="article-1">READ MORE <i class="fa fa-arrow-right" aria-hidden="true"></i></button>
           </div>
         </div>
       </div>
 
       <!--CARD 2-->
       <div class="news-card">
-        <img src="images/newsimage2.jpg" alt="Minimalist timber and stone apartment interior">
+        <img src="images/newsimage2.jpg" alt="Minimalist timber and stone apartment interior" loading="lazy" decoding="async">
         <div class="news-content">
           <div class="news-card-info">
             <span><i class="fa fa-user" aria-hidden="true"></i> by: Elena Morales</span>
@@ -923,14 +1677,14 @@
           <h3>Warm Minimalism: Interior Trends Shaping 2026 Residences</h3>
           <div class="news-card-info2">
             <span><i class="fa fa-calendar" aria-hidden="true"></i> October 28, 2026</span>
-            <a href="#contact">READ MORE <i class="fa fa-arrow-right" aria-hidden="true"></i></a>
+            <button type="button" class="news-read-btn" data-article-id="article-2">READ MORE <i class="fa fa-arrow-right" aria-hidden="true"></i></button>
           </div>
         </div>
       </div>
 
       <!--CARD 3-->
       <div class="news-card">
-        <img src="images/newsimage3.jpg" alt="Modern city skyline representing real estate market trends">
+        <img src="images/newsimage3.jpg" alt="Modern city skyline representing real estate market trends" loading="lazy" decoding="async">
         <div class="news-content">
           <div class="news-card-info">
             <span><i class="fa fa-user" aria-hidden="true"></i> by: Marcus Chen</span>
@@ -939,7 +1693,7 @@
           <h3>2026 Buyers Guide: Navigating Rates &amp; Metro Inventory</h3>
           <div class="news-card-info2">
             <span><i class="fa fa-calendar" aria-hidden="true"></i> December 4, 2026</span>
-            <a href="#contact">READ MORE <i class="fa fa-arrow-right" aria-hidden="true"></i></a>
+            <button type="button" class="news-read-btn" data-article-id="article-3">READ MORE <i class="fa fa-arrow-right" aria-hidden="true"></i></button>
           </div>
         </div>
       </div>
@@ -957,7 +1711,7 @@
           <h2>Looking for your next home?</h2>
           <p>Connect with a Brick House advisor for private tours, off-market listings, and tailored market guidance.</p>
         </div>
-        <button type="button" class="property-search2-btn" onclick="document.getElementById('property').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'})">Explore Properties</button>
+        <button type="button" class="property-search2-btn">Explore Properties</button>
       </div>
     </div>
   </section>
@@ -967,7 +1721,7 @@
   <!-- ================== FOOTER SECTION ================== -->
   </main>
 
-  <footer class="footer-section" id="contact">
+  <footer class="footer-section" id="contact" tabindex="-1">
     <div class="footer-container">
 
       <div class="footers">
@@ -998,8 +1752,8 @@
           <li><a href="#about">About Us</a></li>
           <li><a href="#news">Market Journal</a></li>
           <li><a href="#property">Featured Listings</a></li>
-          <li><a href="#property">Neighborhood Map</a></li>
-          <li><a href="#about">FAQ</a></li>
+          <li><a href="#neighborhoods">Neighborhood Map</a></li>
+          <li><a href="#faq">FAQ</a></li>
           <li><a href="#contact">Contact Us</a></li>
         </ul>
       </div>
@@ -1032,14 +1786,15 @@
         <h4>Newsletter</h4>
         <p>Subscribe to our weekly market brief for new listings, open houses, and neighborhood insights.</p>
 
-        <form class="newsletter-form">
-        <input type="email" placeholder="Enter your email" aria-label="Email address" autocomplete="email" required>
+        <form class="newsletter-form" id="newsletterForm" novalidate>
+        <input type="email" id="newsletterEmail" placeholder="Enter your email" aria-label="Email address" autocomplete="email" autocorrect="off" autocapitalize="none" spellcheck="false" required>
         <button type="submit" aria-label="Subscribe to newsletter"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i></button>
         </form>
+        <p id="newsletterStatus" class="newsletter-status" role="status" hidden></p>
 
         <h5>We Accept</h5>
         <div class="payment-icons">
-          <img src="images/payments.png" alt="Accepted payment methods">
+          <img src="images/payments.png" alt="Accepted payment methods" loading="lazy" decoding="async">
         </div>
       </div>
 
@@ -1057,6 +1812,26 @@
     </div>
 
   </footer>
+
+    <aside class="compare-tray" id="compareTray" aria-label="Property comparison" hidden>
+      <span class="compare-tray-text" id="compareCountText">0 selected</span>
+      <button type="button" class="compare-tray-open" id="openCompareBtn">Compare Now</button>
+      <button type="button" class="compare-tray-clear" id="clearCompareBtn" aria-label="Clear comparison">Clear</button>
+    </aside>
+
+    <button type="button" class="back-to-top" id="backToTop" aria-label="Back to top">
+      <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
+    </button>
+
+    <div class="toast-region" role="region" aria-label="Notifications">
+      <div class="site-toast" id="siteToast" popover="manual">
+        <span class="site-toast-message" id="siteToastMessage"></span>
+        <button type="button" class="site-toast-close" popovertarget="siteToast" popovertargetaction="hide" aria-label="Dismiss notification">
+          <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+        </button>
+      </div>
+      <div class="visually-hidden" id="toastLiveRegion" aria-live="polite" aria-atomic="true"></div>
+    </div>
 
     <script src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js"></script>
     <script src="main.js"></script>
