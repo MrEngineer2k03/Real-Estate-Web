@@ -1,0 +1,712 @@
+@layer components {
+.featured {
+    padding: 100px 0;
+    background: var(--color-canvas);
+    text-align: center;
+}
+
+.small-title {
+    display: inline-block;
+    background: var(--color-accent-soft-bg);
+    color: var(--color-accent-soft-text);
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.big-title {
+    font-size: 36px;
+    font-weight: 700;
+    margin-bottom: 55px;
+    color: var(--color-text);
+}
+
+.featured-swiper {
+  padding-bottom: 50px;
+}
+
+.featured-swiper .swiper-slide {
+  display: flex;
+  justify-content: center;
+  height: auto;
+}
+
+.featured-card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+    transition: transform 0.35s ease;
+}
+
+.featured-card:hover {
+    transform: translateY(-6px);
+}
+
+.featured-images {
+    position: relative;
+}
+
+.featured-images img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+}
+
+.featured-card img,
+.news-card img {
+  transition: transform 0.4s ease;
+}
+
+.featured-card:hover img,
+.news-card:hover img {
+  transform: scale(1.08);
+}
+
+.tag {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    left: auto;
+    font-size: 11px;
+    padding: 4px 10px;
+    color: #fff;
+    border-radius: 4px;
+    text-transform: uppercase;
+}
+
+.tag.rent {
+    background: var(--color-rent-badge);
+}
+.tag.sale {
+    background: var(--color-sale-badge);
+}
+
+.location {
+    position: absolute;
+    bottom: 12px;
+    left: 12px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: #fff;
+    padding: 6px 10px;
+    border-radius: 4px;
+    background: rgb(10 20 18 / 0.62);
+}
+
+.house-info {
+    padding: 20px;
+    text-align: left;
+}
+
+.price {
+    color: var(--color-brand-primary);
+    font-weight: 600;
+}
+
+.price small{
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--color-text-muted);
+}
+
+.house-info h3 {
+    font-size: 16px;
+    margin: 8px 0;
+    color: var(--color-text);
+}
+
+.house-info p {
+    font-size: 13px;
+    color: var(--color-text-muted);
+    line-height: 1.7;
+    margin-bottom: 16px;
+}
+
+.house-info2 {
+    display: flex;
+    justify-content: flex-start;
+    gap: 24px;
+    margin-top: 14px;
+    color: var(--color-text-muted);
+}
+
+.house-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    padding: 0 8px;
+}
+
+.house-item i {
+    font-size: 14px;
+    color: var(--color-brand-primary);
+    margin-bottom: 4px;
+}
+
+.house-item strong {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--color-text);
+    line-height: 1.2;
+}
+
+.house-item span {
+    font-size: 11px;
+    color: var(--color-text-muted);
+}
+
+.house-item:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    right: -12px;
+    top: 15%;
+    height: 70%;
+    width: 1px;
+    background: var(--color-border);
+}
+
+.agent-info {
+    border-top: 1px solid var(--color-border);
+    padding: 14px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.agent {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.agent img {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.agent span {
+    font-size: 11px;
+    color: var(--color-text-muted);
+}
+
+.agent > div {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.2;
+    text-align: left;
+}
+
+.agent strong {
+    font-size: 13px;
+    color: var(--color-text);
+}
+
+.actions i {
+    margin-left: 10px;
+    cursor: pointer;
+    color: var(--color-text-muted);
+}
+
+.actions i:hover {
+    color: var(--color-brand-accent);
+}
+
+.featured-swiper .swiper-pagination-bullet-active {
+    background: var(--color-brand-primary);
+}
+
+.apartment-sketch-section {
+    padding: 80px 6%;
+    font-family: var(--font-sans);
+    background: var(--color-canvas);
+}
+
+.apartment-sketch-section h2 {
+    text-align: center;
+    font-size: 36px;
+    margin-bottom: 20px;
+    color: var(--color-text);
+}
+
+.apartment-section-title {
+    display: block;
+    width: fit-content;
+    margin: 0 auto 10px;
+    padding: 6px 16px;
+    background: var(--color-accent-soft-bg);
+    color: var(--color-accent-soft-text);
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.plan-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-bottom: 50px;
+}
+
+.plan-tabs a {
+    text-decoration: none;
+    color: var(--color-text);
+    font-weight: 500;
+    position: relative;
+}
+
+.plan-tabs a.active {
+    color: var(--color-brand-accent);
+}
+
+.plan-tabs a.active:after {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 2px;
+    background: var(--color-brand-accent);
+    bottom: -6px;
+    left: 0;
+}
+
+.plan-contents {
+    display: grid;
+    grid-template-columns: auto auto;
+    gap: 30px;
+    justify-content: center;
+    align-items: center;
+}
+
+.plan-infos {
+    background: var(--color-surface-inverse);
+    color: #f1f5f4;
+    border-radius: 12px;
+    max-width: 500px;
+    padding: 50px;
+    margin-left: 20px;
+}
+
+.plan-infos h3 {
+    font-size: 28px;
+    margin-bottom: 20px;
+}
+
+.plan-infos p {
+    font-size: 15px;
+    line-height: 1.7;
+    margin-bottom: 30px;
+}
+
+.plan-details {
+    list-style: none;
+    padding: 0;
+}
+
+.plan-details li {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    font-size: 13px;
+}
+
+.floorplan-image {
+    justify-self: start;
+}
+
+.floorplan-image img {
+    width: 100%;
+    max-width: 500px;
+    display: block;
+    margin: 0;
+}
+
+.video-section {
+    position: relative;
+    width: 100%;
+    height: 300px;
+    background: url(images/img-bottom.jpg) center/cover no-repeat;
+    margin-top: 80px;
+}
+
+.video-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.25);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.play-btn2 {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    border: none;
+    background: var(--color-surface);
+    color: var(--color-brand-primary);
+    font-size: 26px;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.play-btn2:hover {
+    transform: scale(1.08);
+}
+
+@media (max-width: 1600px) {
+    .featured {
+        padding: 90px 0;
+    }
+
+    .apartment-sketch-section {
+    padding: 70px 5.5%;
+  }
+
+    .apartment-sketch-section h2 {
+      font-size: 34px;
+    }
+
+    .plan-tabs {
+      gap: 26px;
+      margin-bottom: 44px;
+    }
+
+    .plan-contents {
+      gap: 26px;
+    }
+
+    .plan-infos {
+      max-width: 480px;
+      padding: 44px;
+    }
+
+    .floorplan-image img {
+      max-width: 480px;
+    }
+}
+
+@media (max-width: 1440px) {
+    .featured {
+        padding: 80px 0;
+    }
+
+    .big-title {
+        font-size: 32px;
+        margin-bottom: 45px;
+    }
+
+    .featured-images img {
+        height: 200px;
+    }
+
+    .house-info {
+        padding: 18px;
+    }
+
+    .house-info h3 {
+        font-size: 15px;
+    }
+
+    .apartment-sketch-section {
+        padding: 65px 5%;
+    }
+
+    .apartment-sketch-section h2 {
+        font-size: 32px;
+        margin-bottom: 18px;
+    }
+
+    .apartment-section-title {
+        font-size: 13px;
+        padding: 5px 15px;
+    }
+
+    .plan-tabs {
+        gap: 24px;
+        margin-bottom: 40px;
+    }
+
+    .plan-tabs a {
+        font-size: 14px;
+    }
+
+    .plan-contents {
+        gap: 24px;
+    }
+
+    .plan-infos {
+        max-width: 460px;
+        padding: 40px;
+        margin-left: 14px;
+    }
+
+    .plan-infos h3 {
+        font-size: 24px;
+    }
+
+    .plan-infos p {
+        font-size: 14px;
+        margin-bottom: 26px;
+    }
+
+    .plan-details li {
+        font-size: 12.5px;
+    }
+
+    .floorplan-image img {
+        max-width: 460px;
+    }
+}
+
+@media (max-width: 1366px) {
+
+  .featured-card {
+    border-radius: 10px;
+  }
+
+  .featured-images img {
+    height: 165px; 
+  }
+
+  .tag {
+    font-size: 11px;
+    padding: 4px 8px;
+  }
+
+  .location {
+    font-size: 11px;
+  }
+
+  .house-info {
+    padding: 14px; 
+  }
+
+  .price {
+    font-size: 16px;
+  }
+
+  .price small {
+    font-size: 11px;
+  }
+
+  .house-info h3 {
+    font-size: 14px;
+    margin-bottom: 6px;
+  }
+
+  .house-info p {
+    font-size: 11px;
+    line-height: 1.4;
+  }
+
+  .house-info2 {
+    gap: 14px;
+    margin-top: 10px;
+  }
+
+  .house-item i {
+    font-size: 13px;
+  }
+
+  .house-item strong {
+    font-size: 12px;
+  }
+
+  .house-item span {
+    font-size: 10px;
+  }
+
+  .agent-info {
+    padding: 10px 14px;
+  }
+
+  .agent img {
+    width: 32px;
+    height: 32px;
+  }
+
+  .agent strong {
+    font-size: 12px;
+  }
+
+  .agent span {
+    font-size: 10px;
+  }
+
+  .actions i {
+    font-size: 14px;
+  }
+
+  .apartment-sketch-section {
+    padding: 60px 5%; 
+  }
+
+  .apartment-sketch-section h2 {
+    font-size: 30px; 
+    margin-bottom: 16px;
+  }
+
+  .apartment-section-title {
+    font-size: 12px;
+    padding: 5px 14px;
+    margin-bottom: 8px;
+  }
+
+  .plan-tabs {
+    gap: 22px;
+    margin-bottom: 35px;
+  }
+
+  .plan-tabs a {
+    font-size: 14px;
+  }
+
+  .plan-contents {
+    gap: 24px; 
+  }
+
+  .plan-infos {
+    max-width: 440px;
+    padding: 36px;
+    margin-left: 10px;
+  }
+
+  .plan-infos h3 {
+    font-size: 22px;
+    margin-bottom: 14px;
+  }
+
+  .plan-infos p {
+    font-size: 13px;
+    line-height: 1.6;
+    margin-bottom: 22px;
+  }
+
+  .plan-details li {
+    font-size: 12px;
+    padding: 8px 0;
+  }
+
+  .floorplan-image img {
+    max-width: 440px; 
+  }
+}
+
+@media (max-width: 1280px) {
+
+  .plan-contents {
+    gap: 20px;
+  }
+
+  .plan-infos {
+    padding: 30px;
+  }
+
+  .plan-infos h3 {
+    font-size: 20px;
+  }
+
+  .floorplan-image img {
+    max-width: 400px;
+  }
+}
+
+
+@media (max-width: 1200px) {
+  .featured {
+        padding: 60px 0;
+    }
+
+    .big-title {
+        font-size: 28px;
+    }
+
+    .featured-images img {
+        height: 180px;
+    }
+}
+
+@media (max-width: 900px) {
+  .plan-contents {
+    grid-template-columns: 1fr;
+  }
+
+  .plan-infos {
+    text-align: center;
+  }
+
+  .plan-details li {
+    flex-direction: column;
+    gap: 5px;
+  }
+}
+
+@media (max-width: 576px) {
+
+  .featured-card {
+    margin: 0 auto;
+  }
+
+  .swiper-slide {
+    display: flex;
+    justify-content: center;
+  }
+
+  .house-info2 {
+    justify-content: center;
+    gap: 80px;
+    position: relative;
+    padding-bottom: 14px;
+  }
+
+  .house-item::after {
+    display: none;
+  }
+
+  .house-info2::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    width: 65%;
+    height: 1px;
+    background: var(--color-border);
+    transform: translateX(-50%);
+  }
+
+  .house-item {
+    padding: 10px 0;
+  }
+
+  .plan-contents {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .plan-infos {
+    max-width: 100%;
+    padding: 25px 20px;
+    margin-left: 0;
+    text-align: center;
+  }
+
+  .plan-details li {
+    flex-direction: column;
+    gap: 6px;
+    align-items: center;
+  }
+
+  .floorplan-image img {
+    max-width: 100%;
+  }
+}
+}
+

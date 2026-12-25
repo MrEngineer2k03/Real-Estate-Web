@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light dark">
+    <script>
+      try {
+        const saved = localStorage.getItem("color-scheme");
+        if (saved === "light" || saved === "dark") {
+          document.querySelector('meta[name="color-scheme"]').content = saved;
+        }
+      } catch {}
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css">
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style2.css">
+    <link rel="stylesheet" href="style3.css">
+    <link rel="stylesheet" href="style4.css">
+    <title>Brick House — Modern Real Estate &amp; Curated Properties</title>
+</head>
+
+<body>
+
+    <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
+
+    <div class="utility-bar">
+        <div class="container utility-bar-inner">
+            <div class="top-left">
+                <a href="mailto:hello@brickhouserealty.com"><i class="fa-solid fa-envelope" aria-hidden="true"></i><span>hello@brickhouserealty.com</span></a>
+                <span class="utility-address"><i class="fa-solid fa-location-dot" aria-hidden="true"></i><span>420 Mercer Street, Suite 800, New York, NY</span></span>
+            </div>
+
+            <div class="top-right">
+                <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a>
+                <a href="#" aria-label="X (Twitter)"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i></a>
+                <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>
+                <a href="#" aria-label="Dribbble"><i class="fa-brands fa-dribbble" aria-hidden="true"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <div class="header-sentinel" aria-hidden="true"></div>
+
+    <header class="site-header" id="siteHeader">
+        <div class="navbar-surface">
+            <div class="container">
+                <div class="nav-content" id="navContent">
+                    <a class="logo" href="#home">
+                        <span class="logo-mark">
+                            <img src="images/Real Estate Logo.png" alt="" width="44" height="44" class="logo-img">
+                        </span>
+                        <span class="logo-text">
+                            <strong>Brick House</strong>
+                            <small>Real Estate</small>
+                        </span>
+                    </a>
+
+                    <nav class="site-nav" aria-label="Primary">
+                        <button
+                            type="button"
+                            class="menu-button"
+                            id="menuButton"
+                            popovertarget="site-menu"
+                            popovertargetaction="toggle"
+                            aria-controls="site-menu"
+                            aria-expanded="false"
+                        >
+                            <i class="fa-solid fa-bars" aria-hidden="true"></i>
+                            <span>Menu</span>
+                        </button>
+
+                        <ul id="site-menu" class="site-menu nav-links" popover="auto">
+                            <li><a href="#home" aria-current="page">Home</a></li>
+                            <li><a href="#about">About</a></li>
+                            <li><a href="#property">Property</a></li>
+                            <li><a href="#news">News</a></li>
+                            <li><a href="#contact">Contact</a></li>
+                        </ul>
+                    </nav>
+
+                    <div class="nav-actions">
+                        <button type="button" class="icon-btn theme-toggle" id="themeToggle">
+                            <span class="theme-option-dark">
+                                <i class="fa-solid fa-moon" aria-hidden="true"></i>
+                                <span class="visually-hidden">Switch to dark theme</span>
+                            </span>
+                            <span class="theme-option-light">
+                                <i class="fa-solid fa-sun" aria-hidden="true"></i>
+                                <span class="visually-hidden">Switch to light theme</span>
+                            </span>
+                        </button>
+                        <a class="icon-btn" href="#property-search-form" aria-label="Jump to property search">
+                            <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                        </a>
+                        <a class="header-cta" href="#contact">Add Listing</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main id="main-content">
+
+    <section class="hero" id="home" aria-labelledby="hero-heading">
+        <div class="container">
+            <div class="hero-grid">
+
+                <div class="hero-text">
+                    <span class="hero-eyebrow"><i class="fa-solid fa-house-chimney" aria-hidden="true"></i> Curated Real Estate Agency</span>
+                    <h1 id="hero-heading" tabindex="-1">Find Your <span class="heading-accent">Dream House</span> With Us</h1>
+                    <p class="hero-lead">Discover architectural homes, luxury apartments, and commercial spaces curated to match your lifestyle, neighborhood, and budget.</p>
+                    <div class="hero-buttons">
+                        <a href="#contact" class="first-btn">
+                            <span>Book an Enquiry</span>
+                            <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                        </a>
+                        <button type="button" class="second-btn" data-video-src="housevideo.mp4">
+                            <span class="play-ring" aria-hidden="true"><i class="fa-solid fa-play"></i></span>
+                            <span>Watch Tour</span>
+                        </button>
+                    </div>
+
+                    <dl class="hero-highlights">
+                        <div>
+                            <dt>Active Listings</dt>
+                            <dd>1,200+</dd>
+                        </div>
+                        <div>
+                            <dt>Client Satisfaction</dt>
+                            <dd>98%</dd>
+                        </div>
+                        <div>
+                            <dt>NYC Expertise</dt>
+                            <dd>15+ Yrs</dd>
+                        </div>
+                    </dl>
+                </div>
+
+                <div class="hero-image">
+                    <figure class="hero-stage">
+                        <img
+                            src="images/house.png"
+                            alt="Modern two-story wood and stone residence with warm architectural lighting"
+                            width="1000"
+                            height="563"
+                            fetchpriority="high"
+                            decoding="async"
+                            class="hero-img"
+                        >
+                        <figcaption class="hero-badge">
+                            <span class="hero-badge-label">Featured Residence · SoHo, New York</span>
+                            <strong class="hero-badge-price">$2,450,000</strong>
+                        </figcaption>
+                    </figure>
+                </div>
+
+            </div>
+
+            <form class="property-search" id="property-search-form" aria-label="Search properties">
+                <div class="search-field">
+                    <label for="search-area"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Location</label>
+                    <select class="brand-select" id="search-area" name="area">
+                        <option value="all">All Areas</option>
+                        <option value="brooklyn">Brooklyn Heights, NY</option>
+                        <option value="westbury">Westbury, New York</option>
+                        <option value="chicago">Belmont Gardens, Chicago</option>
+                        <option value="rego-park">Rego Park, Queens</option>
+                    </select>
+                </div>
+
+                <div class="search-field">
+                    <label for="search-status"><i class="fa-solid fa-tag" aria-hidden="true"></i> Property Status</label>
+                    <select class="brand-select" id="search-status" name="status">
+                        <option value="all">All Status</option>
+                        <option value="sale">For Sale</option>
+                        <option value="rent">For Rent</option>
+                    </select>
+                </div>
+
+                <div class="search-field">
+                    <label for="search-type"><i class="fa-solid fa-building" aria-hidden="true"></i> Property Type</label>
+                    <select class="brand-select" id="search-type" name="type">
+                        <option value="all">All Types</option>
+                        <option value="apartment">Modern Apartment</option>
+                        <option value="villa">Luxury Villa</option>
+                        <option value="house">Family House</option>
+                        <option value="penthouse">Penthouse</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="find-btn">
+                    <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                    <span>Find Property</span>
+                </button>
+
+                <p id="searchFeedback" class="search-feedback" aria-live="polite" hidden></p>
+            </form>
+        </div>
+    </section>
+<!-- ================== ABOUT SECTION ================== -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="about-content">
+
+                <div class="about-image">
+                    <img src="images/abouthouse.png" alt="Modern two-story brick and timber residence">
+                  
+                    <div class="about-video-image">
+                      <img src="images/videoimage.png" alt="Video preview of luxury residence interior">
+                      <button type="button" class="play-btn" data-video-src="housevideo.mp4" aria-label="Play property overview video">
+                        <i class="fa fa-play" aria-hidden="true"></i>
+                      </button>
+                    </div>
+                  </div>
+
+                <div class="about-text">
+                    <span class="section-tag">About Us</span>
+                    <h2>Thoughtful Spaces Built Around Modern Living.</h2>
+                    
+                    <p class="about-desc">For over 15 years, Brick House has connected buyers, renters, and investors with architecturally distinct homes across New York and Chicago—pairing deep neighborhood expertise with transparent guidance.</p>
+
+                    <div class="about-features">
+                        <div class="feature">
+                            <i class="fa fa-home" aria-hidden="true"></i>
+                            <span>Smart Home Automation</span>
+                        </div>
+
+                        <div class="feature">
+                            <i class="fa fa-leaf" aria-hidden="true"></i>
+                            <span>Scenic Neighborhoods</span>
+                        </div>
+
+                        <div class="feature">
+                            <i class="fa fa-star" aria-hidden="true"></i>
+                            <span>Architectural Craftsmanship</span>
+                        </div>
+
+                        <div class="feature">
+                            <i class="fa fa-shield" aria-hidden="true"></i>
+                            <span>24/7 Concierge &amp; Security</span>
+                        </div>
+                    </div>
+
+                    <blockquote class="qoute-box">
+                        “Finding the right home should feel clear and rewarding from your first private tour to closing day. Every property we represent is vetted for lasting value, natural light, and livability.”
+                    </blockquote>
+
+                    <button type="button" class="service-btn">Our Services</button>
+                </div>
+            </div>
+        </div>
+    </section>
+<!-- ================== STATS SECTION ================== -->
+    <section class="stats">
+        <div class="container">
+            <div class="stats-grid">
+
+                <div class="stat-item">
+                    <i class="fa fa-vector-square" aria-hidden="true"></i>
+                    <h3 class="counter" data-target="560">0</h3>
+                    <p>Curated Homes Sold</p>
+                </div>
+
+                <div class="stat-item">
+                    <i class="fa fa-building" aria-hidden="true"></i>
+                    <h3 class="counter" data-target="197000">0</h3>
+                    <p>Sq. Ft. Managed</p>
+                </div>
+
+                <div class="stat-item">
+                    <i class="fa fa-industry" aria-hidden="true"></i>
+                    <h3 class="counter" data-target="268">0</h3>
+                    <p>Active Developments</p>
+                </div>
+
+                <div class="stat-item">
+                    <i class="fa fa-couch" aria-hidden="true"></i>
+                    <h3 class="counter" data-target="340">0</h3>
+                    <p>Happy Families</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <dialog class="video-modal" id="videoModal" closedby="any" aria-labelledby="videoModalTitle">
+      <div class="video-modal-inner">
+        <div class="video-modal-header">
+          <h1 id="videoModalTitle" class="video-modal-title">Property Video Tour</h1>
+          <button type="button" class="close-video" id="closeVideo" aria-label="Close video tour" autofocus>
+            <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+          </button>
+        </div>
+        <div class="video-content">
+          <video id="customVideo" controls playsinline preload="metadata">
+            Your browser does not support the video tag.
+          </video>
+        </div>
+      </div>
+    </dialog>
+<!-- ================== ABOUT 2 SECTION ================== -->
+    <section class="about2">
+        <div class="container">
+            <div class="about2-content">
+
+                <div class="about2-text">
+                    <span class="section-tag">Featured Showcase</span>
+                    <h2>Today's Spotlight Residence</h2>
+                    <p class="about-desc">
+                        Set on a quiet tree-lined block, this sun-drenched contemporary home pairs warm natural timber finishes with an open floor plan tailored for entertaining and everyday comfort.
+                    </p>
+
+                    <ul class="about2-list">
+                        <li>Floor-to-ceiling south-facing windows with landscaped garden views</li>
+                        <li>Chef's kitchen with honed quartz island and integrated Miele appliances</li>
+                        <li>Private cedar terrace with shaded outdoor dining pavilion</li>
+                        <li>Walkable access to transit, parks, and top-rated neighborhood schools</li>
+                    </ul>
+
+                    <div class="about2-meta">
+                        <div><strong>3</strong><span>Bedrooms</span></div>
+                        <div><strong>2</strong><span>Bathrooms</span></div>
+                        <div><strong>2</strong><span>Car Parking</span></div>
+                        <div><strong>3,450</strong><span>Square Ft</span></div>
+                    </div>
+
+                    <div class="about2-thumbs">
+                        <img src="images/house2.jpg" alt="Contemporary living room interior">
+                        <img src="images/house3.jpg" alt="Modern kitchen with island seating">
+                        <img src="images/house4.jpg" alt="Sunlit primary bedroom suite">
+                    </div>
+                </div>
+
+                <div class="about2-images">
+                    <img src="images/img-main.jpg" class="img-large" alt="Exterior view of the spotlight residence">
+                    <img src="images/img-top.jpg" class="img-small top" alt="Open-concept dining and lounge area">
+                    <img src="images/img-bottom.jpg" class="img-small bottom" alt="Private terrace with evening lighting">
+                </div>
+
+            </div>
+        </div>
+    </section>
+<!-- ================== OUR SERVICES SECTION ================== -->
+    <section class="our-services">
+        <div class="container">
+
+            <span class="section-tag">Our Services</span>
+            <h2 class="section-title">Our Main Focus</h2>
+
+            <div class="focus-grid">
+
+                <div class="focus-card">
+                    <div class="focus-icon-wrap">
+                        <img src="images/paint.png" class="paint-bg" alt="">
+                        <i class="fa-solid fa-house icon-front" aria-hidden="true"></i>
+                    </div>
+
+                    <h3>Buy a Home</h3>
+
+                    <p>Explore verified listings with transparent pricing, private showings, and dedicated negotiation support from search to closing.</p>
+                    <a href="#property" class="focus-link">Browse Homes →</a>
+                </div>
+
+                <div class="focus-card active">
+                    <div class="focus-icon-wrap">
+                        <img src="images/paint.png" class="paint-bg" alt="">
+                        <i class="fa-solid fa-building icon-front" aria-hidden="true"></i>
+                    </div>
+
+                    <h3>Rent a Home</h3>
+                    <p>Find move-in-ready apartments, townhomes, and executive residences with flexible lease terms in prime neighborhoods.</p>
+                    <a href="#property" class="focus-link active">View Rentals →</a>
+                </div>
+
+                <div class="focus-card">
+                    <div class="focus-icon-wrap">
+                        <img src="images/paint.png" class="paint-bg" alt="">
+                        <i class="fa-solid fa-tags icon-front" aria-hidden="true"></i>
+                    </div>
+
+                    <h3>Sell a Home</h3>
+
+                    <p>Maximize your property's market value with architectural staging, targeted marketing, and data-backed neighborhood valuation.</p>
+                    <a href="#contact" class="focus-link">Request Valuation →</a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+<!-- ================== FEATURED SECTION ================== -->
+    <section class="featured" id="property">
+        <div class="container">
+            <span class="small-title">Properties</span>
+            <h2 class="big-title">Featured Listings</h2>
+
+      <div class="swiper featured-swiper">
+    <div class="swiper-wrapper">
+
+        <div class="swiper-slide">
+            <!-- CARD 1 -->
+      <div class="featured-card">
+        <div class="featured-images">
+          <img src="images/house5.webp" alt="Terrace View Loft Apartment in Brooklyn Heights">
+          <span class="tag rent">For Rent</span>
+          <span class="location">
+            <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+            Brooklyn Heights, NY
+          </span>
+        </div>
+
+        <div class="house-info">
+          <span class="price">$4,850<small>/Month</small></span>
+          <h3>Terrace View Loft Apartment</h3>
+          <p>Sunlit corner apartment featuring exposed timber beams, private balcony, and skyline views.</p>
+
+          <div class="house-info2">
+            <div class="house-item">
+              <i class="fa-solid fa-bed" aria-hidden="true"></i>
+              <strong>2</strong>
+              <span>Bedrooms</span>
+            </div>
+            <div class="house-item">
+              <i class="fa-solid fa-bath" aria-hidden="true"></i>
+              <strong>2</strong>
+              <span>Bathrooms</span>
+            </div>
+            <div class="house-item">
+              <i class="fa-solid fa-ruler-combined" aria-hidden="true"></i>
+              <strong>1,420</strong>
+              <span>Sq Ft</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="agent-info">
+          <div class="agent">
+            <img src="images/agent.jpg" alt="Elena Morales">
+            <div>
+              <strong>Elena Morales</strong>
+              <span>Senior Leasing Advisor</span>
+            </div>
+          </div>
+          <div class="actions">
+            <i class="fa-regular fa-heart" aria-hidden="true"></i>
+            <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="swiper-slide">
+        <!-- CARD 2 -->
+      <div class="featured-card">
+        <div class="featured-images">
+          <img src="images/house6.webp" alt="Cedarwood Modern House in Westbury">
+          <span class="tag sale">For Sale</span>
+          <span class="location">
+            <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+            Westbury, New York
+          </span>
+        </div>
+
+        <div class="house-info">
+          <span class="price">$1,290,000</span>
+          <h3>Cedarwood Modern House</h3>
+          <p>Architectural single-family house with double-height living room, smart climate controls, and private yard.</p>
+
+          <div class="house-info2">
+            <div class="house-item">
+              <i class="fa-solid fa-bed" aria-hidden="true"></i>
+              <strong>4</strong>
+              <span>Bedrooms</span>
+            </div>
+            <div class="house-item">
+              <i class="fa-solid fa-bath" aria-hidden="true"></i>
+              <strong>3</strong>
+              <span>Bathrooms</span>
+            </div>
+            <div class="house-item">
+              <i class="fa-solid fa-ruler-combined" aria-hidden="true"></i>
+              <strong>3,180</strong>
+              <span>Sq Ft</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="agent-info">
+          <div class="agent">
+            <img src="images/agent.jpg" alt="Marcus Chen">
+            <div>
+              <strong>Marcus Chen</strong>
+              <span>Listing Specialist</span>
+            </div>
+          </div>
+          <div class="actions">
+            <i class="fa-regular fa-heart" aria-hidden="true"></i>
+            <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="swiper-slide">
+        <!-- CARD 3 -->
+      <div class="featured-card">
+        <div class="featured-images">
+          <img src="images/house7.webp" alt="Parkside Courtyard Apartment in Belmont Gardens">
+          <span class="tag rent">For Rent</span>
+          <span class="location">
+            <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+            Belmont Gardens, Chicago
+          </span>
+        </div>
+
+        <div class="house-info">
+          <span class="price">$3,600<small>/Month</small></span>
+          <h3>Parkside Courtyard Apartment</h3>
+          <p>Refined modern apartment steps from green parks, neighborhood cafes, and express transit.</p>
+
+          <div class="house-info2">
+            <div class="house-item">
+              <i class="fa-solid fa-bed" aria-hidden="true"></i>
+              <strong>2</strong>
+              <span>Bedrooms</span>
+            </div>
+            <div class="house-item">
+              <i class="fa-solid fa-bath" aria-hidden="true"></i>
+              <strong>2</strong>
+              <span>Bathrooms</span>
+            </div>
+            <div class="house-item">
+              <i class="fa-solid fa-ruler-combined" aria-hidden="true"></i>
+              <strong>1,280</strong>
+              <span>Sq Ft</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="agent-info">
+          <div class="agent">
+            <img src="images/agent.jpg" alt="Claire Bennett">
+            <div>
+              <strong>Claire Bennett</strong>
+              <span>Rental Consultant</span>
+            </div>
+          </div>
+          <div class="actions">
+            <i class="fa-regular fa-heart" aria-hidden="true"></i>
+            <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="swiper-slide">
+        <!-- CARD 4 -->
+      <div class="featured-card">
+        <div class="featured-images">
+          <img src="images/house8.webp" alt="Oakridge Luxury Villa in Rego Park">
+          <span class="tag sale">For Sale</span>
+          <span class="location">
+            <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+            Rego Park, Queens
+          </span>
+        </div>
+
+        <div class="house-info">
+          <span class="price">$1,745,000</span>
+          <h3>Oakridge Luxury Villa</h3>
+          <p>Custom-built modern villa offering a landscaped garden courtyard, chef's kitchen, and sunlit study.</p>
+
+          <div class="house-info2">
+            <div class="house-item">
+              <i class="fa-solid fa-bed" aria-hidden="true"></i>
+              <strong>5</strong>
+              <span>Bedrooms</span>
+            </div>
+            <div class="house-item">
+              <i class="fa-solid fa-bath" aria-hidden="true"></i>
+              <strong>4</strong>
+              <span>Bathrooms</span>
+            </div>
+            <div class="house-item">
+              <i class="fa-solid fa-ruler-combined" aria-hidden="true"></i>
+              <strong>3,890</strong>
+              <span>Sq Ft</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="agent-info">
+          <div class="agent">
+            <img src="images/agent.jpg" alt="David Patel">
+            <div>
+              <strong>David Patel</strong>
+              <span>Luxury Estates Broker</span>
+            </div>
+          </div>
+          <div class="actions">
+            <i class="fa-regular fa-heart" aria-hidden="true"></i>
+            <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="swiper-slide">
+            <!-- CARD 5 -->
+      <div class="featured-card">
+        <div class="featured-images">
+          <img src="images/house6.webp" alt="Mercer Glass Penthouse in Brooklyn Heights">
+          <span class="tag sale">For Sale</span>
+          <span class="location">
+            <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+            Brooklyn Heights, NY
+          </span>
+        </div>
+
+        <div class="house-info">
+          <span class="price">$2,150,000</span>
+          <h3>Mercer Glass Penthouse</h3>
+          <p>Top-floor penthouse featuring a wraparound roof terrace, private elevator entry, and custom walnut millwork.</p>
+
+          <div class="house-info2">
+            <div class="house-item">
+              <i class="fa-solid fa-bed" aria-hidden="true"></i>
+              <strong>3</strong>
+              <span>Bedrooms</span>
+            </div>
+            <div class="house-item">
+              <i class="fa-solid fa-bath" aria-hidden="true"></i>
+              <strong>3</strong>
+              <span>Bathrooms</span>
+            </div>
+            <div class="house-item">
+              <i class="fa-solid fa-ruler-combined" aria-hidden="true"></i>
+              <strong>2,640</strong>
+              <span>Sq Ft</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="agent-info">
+          <div class="agent">
+            <img src="images/agent.jpg" alt="Elena Morales">
+            <div>
+              <strong>Elena Morales</strong>
+              <span>Senior Broker</span>
+            </div>
+          </div>
+          <div class="actions">
+            <i class="fa-regular fa-heart" aria-hidden="true"></i>
+            <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="swiper-slide">
+            <!-- CARD 6 -->
+      <div class="featured-card">
+        <div class="featured-images">
+          <img src="images/house10.webp" alt="Garden Pavilion Family House in Westbury">
+          <span class="tag rent">For Rent</span>
+          <span class="location">
+            <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+            Westbury, New York
+          </span>
+        </div>
+
+        <div class="house-info">
+          <span class="price">$5,400<small>/Month</small></span>
+          <h3>Garden Pavilion Family House</h3>
+          <p>Spacious modern family house with sunlit dining atrium, two-car garage, and quiet tree-lined street.</p>
+
+          <div class="house-info2">
+            <div class="house-item">
+              <i class="fa-solid fa-bed" aria-hidden="true"></i>
+              <strong>4</strong>
+              <span>Bedrooms</span>
+            </div>
+            <div class="house-item">
+              <i class="fa-solid fa-bath" aria-hidden="true"></i>
+              <strong>3</strong>
+              <span>Bathrooms</span>
+            </div>
+            <div class="house-item">
+              <i class="fa-solid fa-ruler-combined" aria-hidden="true"></i>
+              <strong>2,950</strong>
+              <span>Sq Ft</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="agent-info">
+          <div class="agent">
+            <img src="images/agent.jpg" alt="Marcus Chen">
+            <div>
+              <strong>Marcus Chen</strong>
+              <span>Estate Advisor</span>
+            </div>
+          </div>
+          <div class="actions">
+            <i class="fa-regular fa-heart" aria-hidden="true"></i>
+            <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+        
+    </div>
+    <div class="swiper-pagination"></div>
+</div>
+
+  </div>
+</section>
+
+<!-- ================== APARTMENT SKETCH SECTION ================== -->
+
+  <section class="apartment-sketch-section">
+    <span class="apartment-section-title">Floor Plans</span>
+    <h2>Residence Floor Plans</h2>
+
+    <nav class="plan-tabs" aria-label="Floor plan options">
+      <a href="#">The Studio</a>
+      <a href="#" class="active">Deluxe Suite</a>
+      <a href="#">Penthouse</a>
+      <a href="#">Garden Residence</a>
+      <a href="#">Double Height</a>
+    </nav>
+
+    <div class="plan-contents">
+
+      <div class="plan-infos">
+        <h3>Deluxe Suite</h3>
+        <p>Designed for effortless flow between entertaining and quiet retreat, the Deluxe Suite maximizes natural daylight with an expansive corner lounge, chef-ready kitchen, and private outdoor balcony.</p>
+
+        <ul class="plan-details">
+          <li><span>Total Area ------------------------------------------------- 2,800 Sq. Ft</span></li>
+          <li><span>Primary Bedroom ----------------------------------------- 320 Sq. Ft</span></li>
+          <li><span>Bathrooms ------------------------------------------------- 2.5 Baths</span></li>
+          <li><span>Balcony / Pets --------------------------------------------- Allowed</span></li>
+          <li><span>Living Lounge --------------------------------------------- 650 Sq. Ft</span></li>
+          
+        </ul>
+      </div>
+
+      <div class="floorplan-image">
+        <img src="images/floorplan.png" alt="Deluxe Suite architectural floor plan">
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ================== VIDEO SECTION ================== -->
+  <section class="video-section">
+    <div class="video-overlay">
+      <button type="button" class="play-btn2" data-video-src="housevideo.mp4" aria-label="Play full residence video tour">
+      <i class="fa fa-play" aria-hidden="true"></i>
+      </button>
+    </div>
+  </section>
+
+  <!-- ================== AMENITIES SECTION ================== -->
+  <section class="amenities">
+    <span class="amenities-title">Our Amenities</span>
+    <h2>Building Amenities</h2>
+
+    <div class="amenities-grid">
+
+      <div class="amenities-card">
+      <div class="amenities-icon"><i class="fa fa-car" aria-hidden="true"></i></div>
+      <h3>EV-Ready Parking</h3>
+      <div class="arrow"><i class="fa fa-arrow-right" aria-hidden="true"></i></div>
+      </div>
+
+      <div class="amenities-card">
+      <div class="amenities-icon"><i class="fa fa-swimming-pool" aria-hidden="true"></i></div>
+      <h3>Swimming Pool</h3>
+      <div class="arrow"><i class="fa fa-arrow-right" aria-hidden="true"></i></div>
+      </div>
+
+      <div class="amenities-card">
+      <div class="amenities-icon"><i class="fa fa-shield-halved" aria-hidden="true"></i></div>
+      <h3>Private Security</h3>
+      <div class="arrow"><i class="fa fa-arrow-right" aria-hidden="true"></i></div>
+      </div>
+
+      <div class="amenities-card">
+      <div class="amenities-icon"><i class="fa fa-stethoscope" aria-hidden="true"></i></div>
+      <h3>Wellness &amp; Medical</h3>
+      <div class="arrow"><i class="fa fa-arrow-right" aria-hidden="true"></i></div>
+      </div>
+
+      <div class="amenities-card">
+      <div class="amenities-icon"><i class="fa fa-book" aria-hidden="true"></i></div>
+      <h3>Resident Library</h3>
+      <div class="arrow"><i class="fa fa-arrow-right" aria-hidden="true"></i></div>
+      </div>
+
+      <div class="amenities-card">
+      <div class="amenities-icon"><i class="fa fa-bed" aria-hidden="true"></i></div>
+      <h3>Guest Suites</h3>
+      <div class="arrow"><i class="fa fa-arrow-right" aria-hidden="true"></i></div>
+      </div>
+
+      <div class="amenities-card">
+      <div class="amenities-icon"><i class="fa fa-house-signal" aria-hidden="true"></i></div>
+      <h3>Smart Homes</h3>
+      <div class="arrow"><i class="fa fa-arrow-right" aria-hidden="true"></i></div>
+      </div>
+
+      <div class="amenities-card">
+      <div class="amenities-icon"><i class="fa fa-child-reaching" aria-hidden="true"></i></div>
+      <h3>Children's Play Area</h3>
+      <div class="arrow"><i class="fa fa-arrow-right" aria-hidden="true"></i></div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================== FEEDBACK SECTION ================== -->
+  <section class="feedback-background-image">
+
+    <i class="fa-solid fa-quote-right bg-icon" aria-hidden="true"></i>
+    <p class="feedback-title">Client Stories</p>
+    <h2>What Our Clients Say</h2>
+
+    <div class="feedback-cards">
+
+      <div class="feedback-card">
+        <p>
+          <i class="fa-solid fa-quote-left" aria-hidden="true"></i>
+          Brick House guided us through every step of buying our first brownstone. Their neighborhood knowledge and negotiation saved us weeks and real value.
+        </p>
+        <div class="user">
+          <img src="images/avatar1.jpg" alt="Daniel Brooks">
+        
+
+        <div>
+          <h4>Daniel Brooks</h4>
+          <span>Homebuyer, Brooklyn Heights</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="feedback-card">
+        <p>
+          <i class="fa-solid fa-quote-left" aria-hidden="true"></i>
+          Relocating to New York felt overwhelming until we met Elena. She shortlisted five apartments matching our brief and closed our lease in four days.
+        </p>
+        <div class="user">
+          <img src="images/avatar2.webp" alt="Priya Nair">
+        
+
+        <div>
+          <h4>Priya Nair</h4>
+          <span>Resident, Westbury</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="feedback-card">
+        <p>
+          <i class="fa-solid fa-quote-left" aria-hidden="true"></i>
+          Their architectural staging and photography drew four strong offers during our opening weekend. Clear, responsive, and trustworthy from start to finish.
+        </p>
+        <div class="user">
+          <img src="images/avatar3.jpg" alt="Hannah Lindqvist">
+        
+
+        <div>
+          <h4>Hannah Lindqvist</h4>
+          <span>Property Seller, Queens</span>
+        </div>
+      </div>
+    </div>
+
+    </div>
+
+  </section>
+
+  <!-- ================== NEWS SECTION ================== -->
+   <div class="dream-home-search">
+
+  <section class="news-feed" id="news">
+    <div class="container">
+      <span class="news-title">Market Journal</span>
+      <h2>Latest Real Estate Insights</h2>
+
+    <div class="news-grid">
+
+      <!--CARD 1-->
+      <div class="news-card">
+        <img src="images/newsimage1.jpg" alt="Bright modern living room showcasing architectural upgrades">
+        <div class="news-content">
+          <div class="news-card-info">
+            <span><i class="fa fa-user" aria-hidden="true"></i> by: Brick House Editorial</span>
+            <span><i class="fa fa-tag" aria-hidden="true"></i> Design</span>
+          </div>
+          <h3>7 Architectural Upgrades That Boost Home Resale Value</h3>
+          <div class="news-card-info2">
+            <span><i class="fa fa-calendar" aria-hidden="true"></i> November 14, 2026</span>
+            <a href="#contact">READ MORE <i class="fa fa-arrow-right" aria-hidden="true"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <!--CARD 2-->
+      <div class="news-card">
+        <img src="images/newsimage2.jpg" alt="Minimalist timber and stone apartment interior">
+        <div class="news-content">
+          <div class="news-card-info">
+            <span><i class="fa fa-user" aria-hidden="true"></i> by: Elena Morales</span>
+            <span><i class="fa fa-tag" aria-hidden="true"></i> Interiors</span>
+          </div>
+          <h3>Warm Minimalism: Interior Trends Shaping 2026 Residences</h3>
+          <div class="news-card-info2">
+            <span><i class="fa fa-calendar" aria-hidden="true"></i> October 28, 2026</span>
+            <a href="#contact">READ MORE <i class="fa fa-arrow-right" aria-hidden="true"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <!--CARD 3-->
+      <div class="news-card">
+        <img src="images/newsimage3.jpg" alt="Modern city skyline representing real estate market trends">
+        <div class="news-content">
+          <div class="news-card-info">
+            <span><i class="fa fa-user" aria-hidden="true"></i> by: Marcus Chen</span>
+            <span><i class="fa fa-tag" aria-hidden="true"></i> Market</span>
+          </div>
+          <h3>2026 Buyers Guide: Navigating Rates &amp; Metro Inventory</h3>
+          <div class="news-card-info2">
+            <span><i class="fa fa-calendar" aria-hidden="true"></i> December 4, 2026</span>
+            <a href="#contact">READ MORE <i class="fa fa-arrow-right" aria-hidden="true"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    </div>
+  </section>
+
+  <!-- ================== PROPERTY SEARCH BANNER SECTION ================== -->
+
+  <section class="property-search2">
+    <div class="container">
+      <div class="property-search2-content">
+        <div class="property-search2-text">
+          <h2>Looking for your next home?</h2>
+          <p>Connect with a Brick House advisor for private tours, off-market listings, and tailored market guidance.</p>
+        </div>
+        <button type="button" class="property-search2-btn" onclick="document.getElementById('property').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'})">Explore Properties</button>
+      </div>
+    </div>
+  </section>
+
+  </div>
+
+  <!-- ================== FOOTER SECTION ================== -->
+  </main>
+
+  <footer class="footer-section" id="contact">
+    <div class="footer-container">
+
+      <div class="footers">
+        <div class="footer-logo">
+          <img src="images/Real Estate Logo.png" alt="Brick House logo" class="logo-img">
+          <span>Brick House</span>
+        </div>
+
+        <p>Brick House is a boutique residential and commercial brokerage helping buyers, sellers, and renters find thoughtfully designed properties across New York and Chicago.</p>
+
+          <ul class="footer-contact">
+            <li><i class="fa-solid fa-location-dot" aria-hidden="true"></i>420 Mercer Street, Suite 800, New York, NY</li>
+            <li><i class="fa-solid fa-phone" aria-hidden="true"></i> +1 (212) 555-0194</li>
+            <li><i class="fa-solid fa-envelope" aria-hidden="true"></i>hello@brickhouserealty.com</li>
+          </ul>
+
+          <div class="footer-social">
+            <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a>
+            <a href="#" aria-label="X (Twitter)"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i></a>
+            <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a>
+            <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube" aria-hidden="true"></i></a>
+          </div>
+      </div>
+
+      <div class="footers">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#news">Market Journal</a></li>
+          <li><a href="#property">Featured Listings</a></li>
+          <li><a href="#property">Neighborhood Map</a></li>
+          <li><a href="#about">FAQ</a></li>
+          <li><a href="#contact">Contact Us</a></li>
+        </ul>
+      </div>
+
+      <div class="footers">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#property">Buy a Home</a></li>
+          <li><a href="#property">Rent a Property</a></li>
+          <li><a href="#contact">Sell Your Home</a></li>
+          <li><a href="#contact">Property Valuation</a></li>
+          <li><a href="#contact">Private Tours</a></li>
+          <li><a href="#news">Mortgage Guide</a></li>
+        </ul>
+      </div>
+
+      <div class="footers">
+        <h4>Client Care</h4>
+        <ul>
+          <li><a href="#contact">Schedule a Viewing</a></li>
+          <li><a href="#property">Saved Homes</a></li>
+          <li><a href="#news">Buyer Checklist</a></li>
+          <li><a href="#news">Seller Resources</a></li>
+          <li><a href="#contact">Help Center</a></li>
+          <li><a href="#contact">Advisor Directory</a></li>
+        </ul>
+      </div>
+
+      <div class="news-letter">
+        <h4>Newsletter</h4>
+        <p>Subscribe to our weekly market brief for new listings, open houses, and neighborhood insights.</p>
+
+        <form class="newsletter-form">
+        <input type="email" placeholder="Enter your email" aria-label="Email address" autocomplete="email" required>
+        <button type="submit" aria-label="Subscribe to newsletter"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i></button>
+        </form>
+
+        <h5>We Accept</h5>
+        <div class="payment-icons">
+          <img src="images/payments.png" alt="Accepted payment methods">
+        </div>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <div class="footer-bottom-container">
+        <p>© 2026 Brick House Real Estate. All rights reserved.</p>
+        <div class="footer-links">
+          <a href="#">Terms &amp; Conditions</a>
+          <a href="#">Fair Housing</a>
+          <a href="#">Privacy Policy</a>
+        </div>
+      </div>
+    </div>
+
+  </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>
