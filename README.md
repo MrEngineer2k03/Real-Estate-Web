@@ -94,18 +94,6 @@ Running a local HTTP server enables full `?property=<id>` URL query deep-linking
   npx serve .
   ```
 
-## Screenshots
-
-> *Add screenshots of your running application to a `screenshots/` folder and update the paths below.*
-
-| Desktop Hero (Light / Dark Mode) | Featured Listings & Property Quick-View |
-| --- | --- |
-| ![Hero Section Placeholder](screenshots/hero-preview.png) | ![Featured Listings Placeholder](screenshots/listings-modal.png) |
-
-| Mortgage Calculator & Neighborhood Map | Floor Plan Lightbox & Comparison Table |
-| --- | --- |
-| ![Calculator and Map Placeholder](screenshots/calculator-map.png) | ![Floor Plan and Compare Placeholder](screenshots/floorplan-compare.png) |
-
 ## Future Improvements
 
 - **Backend & Database Integration**: Connect property listings, viewing requests, listing submissions, and newsletter signups to a REST API and database instead of static client-side data.
